@@ -5,10 +5,10 @@ public class User {
     // Instance variables (properties) - private by default in good practice
     private String name;
     private String email;
-    private int age;
+    private Integer age;
 
     // Constructor - called when creating new object
-    public User(String name, String email, int age) {
+    public User(String name, String email, Integer age) {
         this.name = name;
         this.email = email;
         this.age = age;
