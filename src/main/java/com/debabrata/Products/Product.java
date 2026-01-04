@@ -1,74 +1,198 @@
 package com.debabrata.Products;
 
+/**
+ * Product class representing a cart item with user information and product details.
+ * 
+ * This class contains:
+ * <ul>
+ *   <li>User information (name and email)</li>
+ *   <li>Product information (product name and quantity)</li>
+ *   <li>Total cart value (calculated or provided)</li>
+ * </ul>
+ * 
+ * @author debabrata
+ * @version 1.0
+ */
 public class Product {
     
-    // Instance variables (properties) - private for encapsulation
-    private String name;
-    private double price;
+    /** User's name associated with this product/cart item */
+    private String userName;
+    
+    /** User's email associated with this product/cart item */
+    private String userEmail;
+    
+    /** Name of the product */
+    private String productName;
+    
+    /** Quantity of the product */
     private int quantity;
     
-    // Default constructor
+    /** Total cart value (price * quantity) */
+    private double totalCartValue;
+    
+    /**
+     * Default constructor that initializes all fields with default values.
+     * <ul>
+     *   <li>Strings are initialized to empty strings</li>
+     *   <li>Quantity is initialized to 0</li>
+     *   <li>Total cart value is initialized to 0.0</li>
+     * </ul>
+     */
     public Product() {
-        this.name = "";
-        this.price = 0.0;
+        this.userName = "";
+        this.userEmail = "";
+        this.productName = "";
         this.quantity = 0;
+        this.totalCartValue = 0.0;
     }
     
-    // Constructor with all parameters
-    public Product(String name, double price, int quantity) {
-        this.name = name;
-        this.price = price;
+    /**
+     * Constructor that initializes all fields with provided values.
+     * 
+     * @param userName The name of the user associated with this product
+     * @param userEmail The email of the user associated with this product
+     * @param productName The name of the product
+     * @param quantity The quantity of the product (must be non-negative)
+     * @param totalCartValue The total cart value (price * quantity, must be non-negative)
+     * @throws IllegalArgumentException if quantity or totalCartValue is negative
+     */
+    public Product(String userName, String userEmail, String productName, int quantity, double totalCartValue) {
+        if (quantity < 0) {
+            throw new IllegalArgumentException("Quantity cannot be negative: " + quantity);
+        }
+        if (totalCartValue < 0) {
+            throw new IllegalArgumentException("Total cart value cannot be negative: " + totalCartValue);
+        }
+        this.userName = userName;
+        this.userEmail = userEmail;
+        this.productName = productName;
         this.quantity = quantity;
+        this.totalCartValue = totalCartValue;
     }
     
-    // Constructor with name and price (quantity defaults to 0)
-    public Product(String name, double price) {
-        this.name = name;
-        this.price = price;
-        this.quantity = 0;
+    /**
+     * Gets the user's name associated with this product.
+     * 
+     * @return The user's name, or empty string if not set
+     */
+    public String getUserName() {
+        return userName;
     }
     
-    // Getter methods
-    public String getName() {
-        return name;
+    /**
+     * Sets the user's name associated with this product.
+     * 
+     * @param userName The user's name to set (can be null or empty)
+     */
+    public void setUserName(String userName) {
+        this.userName = userName;
     }
     
-    public double getPrice() {
-        return price;
+    /**
+     * Gets the user's email associated with this product.
+     * 
+     * @return The user's email, or empty string if not set
+     */
+    public String getUserEmail() {
+        return userEmail;
     }
     
+    /**
+     * Sets the user's email associated with this product.
+     * 
+     * @param userEmail The user's email to set (can be null or empty)
+     */
+    public void setUserEmail(String userEmail) {
+        this.userEmail = userEmail;
+    }
+    
+    /**
+     * Gets the name of the product.
+     * 
+     * @return The product name, or empty string if not set
+     */
+    public String getProductName() {
+        return productName;
+    }
+    
+    /**
+     * Sets the name of the product.
+     * 
+     * @param productName The product name to set (can be null or empty)
+     */
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+    
+    /**
+     * Gets the quantity of the product.
+     * 
+     * @return The quantity of the product (always non-negative)
+     */
     public int getQuantity() {
         return quantity;
     }
     
-    // Setter methods
-    public void setName(String name) {
-        this.name = name;
-    }
-    
-    public void setPrice(double price) {
-        if (price < 0) {
-            throw new IllegalArgumentException("Price cannot be negative");
-        }
-        this.price = price;
-    }
-    
+    /**
+     * Sets the quantity of the product.
+     * This method validates that the quantity is non-negative.
+     * 
+     * @param quantity The quantity to set (must be non-negative)
+     * @throws IllegalArgumentException if quantity is negative
+     */
     public void setQuantity(int quantity) {
         if (quantity < 0) {
-            throw new IllegalArgumentException("Quantity cannot be negative");
+            throw new IllegalArgumentException("Quantity cannot be negative: " + quantity);
         }
         this.quantity = quantity;
     }
     
-    // Method to calculate total value (price * quantity)
-    public double calculateTotalValue() {
-        return price * quantity;
+    /**
+     * Gets the total cart value (price * quantity).
+     * 
+     * @return The total cart value (always non-negative)
+     */
+    public double getTotalCartValue() {
+        return totalCartValue;
     }
     
-    // Override toString for string representation
+    /**
+     * Sets the total cart value.
+     * This method validates that the total cart value is non-negative.
+     * 
+     * @param totalCartValue The total cart value to set (must be non-negative)
+     * @throws IllegalArgumentException if totalCartValue is negative
+     */
+    public void setTotalCartValue(double totalCartValue) {
+        if (totalCartValue < 0) {
+            throw new IllegalArgumentException("Total cart value cannot be negative: " + totalCartValue);
+        }
+        this.totalCartValue = totalCartValue;
+    }
+    
+    /**
+     * Calculates and returns the total value.
+     * 
+     * Note: Currently returns the stored totalCartValue. In a full implementation,
+     * this might calculate based on unit price * quantity if unit price were stored.
+     * 
+     * @return The total cart value
+     */
+    public double calculateTotalValue() {
+        return totalCartValue;
+    }
+    
+    /**
+     * Returns a string representation of the Product object.
+     * The format includes all fields: userName, userEmail, productName, quantity, and totalCartValue.
+     * 
+     * @return A string representation of this Product in the format:
+     *         "Product{userName='...', userEmail='...', productName='...', quantity=..., totalCartValue=...}"
+     */
     @Override
     public String toString() {
-        return "Product{name='" + name + "', price=" + price + ", quantity=" + quantity + ", totalValue=" + calculateTotalValue() + "}";
+        return "Product{userName='" + userName + "', userEmail='" + userEmail + 
+               "', productName='" + productName + "', quantity=" + quantity + 
+               ", totalCartValue=" + totalCartValue + "}";
     }
 }
-
