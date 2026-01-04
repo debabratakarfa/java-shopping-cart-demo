@@ -2,6 +2,7 @@ package com.debabrata.Users;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
+import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class UserTest {
@@ -16,9 +17,33 @@ public class UserTest {
     @Test
     void testConstructor() {
         User newUser = new User("Jane Doe", "jane@example.com", 25);
+        assertNotNull(newUser.getId());
         assertEquals("Jane Doe", newUser.getName());
         assertEquals("jane@example.com", newUser.getEmail());
         assertEquals(25, newUser.getAge());
+    }
+    
+    @Test
+    void testConstructorWithUUID() {
+        UUID testUUID = UUID.randomUUID();
+        User newUser = new User(testUUID, "Jane Doe", "jane@example.com", 25);
+        assertEquals(testUUID, newUser.getId());
+        assertEquals("Jane Doe", newUser.getName());
+        assertEquals("jane@example.com", newUser.getEmail());
+        assertEquals(25, newUser.getAge());
+    }
+    
+    @Test
+    void testGetId() {
+        assertNotNull(user.getId());
+        assertTrue(user.getId() instanceof UUID);
+    }
+    
+    @Test
+    void testUniqueIds() {
+        User user1 = new User("User1", "user1@example.com", 25);
+        User user2 = new User("User2", "user2@example.com", 30);
+        assertNotEquals(user1.getId(), user2.getId(), "Each user should have a unique UUID");
     }
 
     @Test
@@ -105,6 +130,7 @@ public class UserTest {
     void testCreateGuest() {
         User guest = User.createGuest();
         assertNotNull(guest);
+        assertNotNull(guest.getId());
         assertEquals("Guest", guest.getName());
         assertEquals("guest@example.com", guest.getEmail());
         assertEquals(0, guest.getAge());
@@ -113,6 +139,8 @@ public class UserTest {
     @Test
     void testToString() {
         String toString = user.toString();
+        assertTrue(toString.contains("id="));
+        assertTrue(toString.contains(user.getId().toString()));
         assertTrue(toString.contains("John Doe"));
         assertTrue(toString.contains("john@example.com"));
         assertTrue(toString.contains("30"));
