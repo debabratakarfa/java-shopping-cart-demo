@@ -1,28 +1,43 @@
 package com.debabrata.Users;
+import java.util.UUID;
 
 public class User {
-
+    
     // Instance variables (properties) - private by default in good practice
+    private UUID id;
     private String name;
     private String email;
     private Integer age;
 
     // Constructor - called when creating new object
     public User(String name, String email, Integer age) {
+        this.id = UUID.randomUUID();
+        this.name = name;
+        this.email = email;
+        this.age = age;
+    }
+    
+    // Constructor with UUID (for cases where you want to set a specific UUID)
+    public User(UUID id, String name, String email, Integer age) {
+        this.id = id;
         this.name = name;
         this.email = email;
         this.age = age;
     }
 
     // Getter methods - public by default
+    public UUID getId() {
+        return id;
+    }
+    
     public String getName() {
         return name;
     }
-
+    
     public String getEmail() {
         return email;
     }
-
+    
     public int getAge() {
         return age;
     }
@@ -58,7 +73,7 @@ public class User {
     // Override toString for string representation
     @Override
     public String toString() {
-        return "User{name='" + name + "', email='" + email + "', age=" + age + "}";
+        return "User{id=" + id + ", name='" + name + "', email='" + email + "', age=" + age + "}";
     }
     
 }
