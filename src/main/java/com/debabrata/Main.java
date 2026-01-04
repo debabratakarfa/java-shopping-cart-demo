@@ -1,6 +1,7 @@
 package com.debabrata;
 
 import com.debabrata.Users.User;
+import com.debabrata.Products.Product;
 
 // Using the class
 public class Main {
@@ -24,6 +25,11 @@ public class Main {
         
         System.out.println(user); // Calls toString()
         System.out.println(guest); // Calls toString() for guest
+
+        Product product = new Product("Laptop", 999.99, 5);
+        double total = product.calculateTotalValue(); // Returns 4999.95
+        System.out.println("Total value: " + total);
+        System.out.println(product); // Calls toString()
     }
 }
 
