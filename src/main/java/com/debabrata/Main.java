@@ -26,8 +26,9 @@ public class Main {
         System.out.println(user); // Calls toString()
         System.out.println(guest); // Calls toString() for guest
 
-        Product product = new Product("Laptop", 999.99, 5);
-        double total = product.calculateTotalValue(); // Returns 4999.95
+        // Create Product with user info, product name, quantity, and total cart value
+        Product product = new Product("John", "john@example.com", "Laptop", 5, 4999.95);
+        double total = product.calculateTotalValue();
         System.out.println("Total value: " + total);
         System.out.println(product); // Calls toString()
     }
