@@ -19,18 +19,14 @@ public class Main {
         
         // Call methods
         if (user.isAdult()) {
-            System.out.println(user.getName() + " is an Adult user");
+            System.out.println(user.getName() + " is an Adult");
         }
         
         // Static method - called on class, not instance
         User guest = User.createGuest();
-        System.out.println(guest); // Calls toString() for guest
-        
-        System.out.println(user); // Calls toString()
 
         // Create Product with UUID, product name, and price
         Product product = new Product(UUID.randomUUID(), "Laptop", 999.99);
-        System.out.println(product); // Calls toString()
 
         // Create Cart with userId, productId, price, and quantity
         Cart cart = new Cart(
@@ -39,7 +35,13 @@ public class Main {
             product.getPrice(),        // price from Product
             2                          // quantity
         );
-        System.out.println(cart); // Calls toString() to display cart
+
+        System.out.println(user.getName() + " (" + user.getId() + ")" + ", your Cart details here.");
+        System.out.println("Product Name: " + product.getProductName() + " (" + product.getId() + ")");
+        System.out.println("Product Price: " + product.getPrice() + " per unit");
+        System.out.println("Product Quantity: " + cart.getQuantity());
+        System.out.println("Cart total value: " + cart.calculateCartTotalValue());
+
     }
 }
 
