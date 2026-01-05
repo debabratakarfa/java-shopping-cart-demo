@@ -57,7 +57,7 @@ This project serves as a learning resource for Java programming fundamentals. It
 ## 📁 Project Structure
 
 ```
-com.debabrata/
+com.expresscom/
 ├── pom.xml                          # Maven configuration file
 ├── README.md                        # Project documentation
 ├── .gitignore                       # Git ignore rules
@@ -87,7 +87,7 @@ com.debabrata/
 1. **Clone or download the project**:
    ```bash
    git clone <repository-url>
-   cd com.debabrata
+   cd com.expresscom
    ```
 
 2. **Verify Java installation**:
@@ -125,25 +125,25 @@ This will:
 ### Run HelloWorld
 
 ```bash
-mvn exec:java -Dexec.mainClass="com.debabrata.HelloWorld"
+mvn exec:java -Dexec.mainClass="com.expresscom.HelloWorld"
 ```
 
 Or using Java directly after compilation:
 
 ```bash
-java -cp target/classes com.debabrata.HelloWorld
+java -cp target/classes com.expresscom.HelloWorld
 ```
 
 ### Run Main Application
 
 ```bash
-mvn exec:java -Dexec.mainClass="com.debabrata.Main"
+mvn exec:java -Dexec.mainClass="com.expresscom.Main"
 ```
 
 Or using Java directly:
 
 ```bash
-java -cp target/classes com.debabrata.Main
+java -cp target/classes com.expresscom.Main
 ```
 
 ## 🧪 Running Tests
@@ -174,7 +174,7 @@ A simple class demonstrating basic Java syntax and the entry point of a Java app
 - String concatenation
 - Console output using `System.out.println`
 
-### User (com.debabrata.Users.User)
+### User (com.expresscom.Users.User)
 
 A model class representing a user with name, email, and age properties.
 
@@ -201,7 +201,7 @@ System.out.println(user.isAdult());  // Output: true
 User guest = User.createGuest();     // Creates guest user
 ```
 
-### Product (com.debabrata.Products.Product)
+### Product (com.expresscom.Products.Product)
 
 A model class representing a product with user information and product details.
 
@@ -226,7 +226,7 @@ System.out.println(product.getId());        // Output: <UUID>
 System.out.println(product.getProductName()); // Output: Laptop
 ```
 
-### Cart (com.debabrata.Cart.Cart)
+### Cart (com.expresscom.Cart.Cart)
 
 A model class representing a shopping cart item with user and product information, including pricing and quantity.
 
@@ -264,7 +264,7 @@ Demonstrates usage of the User and Product classes with various operations.
 ### Creating a User
 
 ```java
-import com.debabrata.Users.User;
+import com.expresscom.Users.User;
 
 // Create a user
 User user = new User("John Doe", "john@example.com", 30);
@@ -310,7 +310,7 @@ System.out.println(user);
 ### Creating a Product
 
 ```java
-import com.debabrata.Products.Product;
+import com.expresscom.Products.Product;
 
 // Create a product
 Product product = new Product("John Doe", "john@example.com", "Laptop");
@@ -328,7 +328,7 @@ product.setUserName("Jane Doe");
 ### Creating a Cart Item
 
 ```java
-import com.debabrata.Cart.Cart;
+import com.expresscom.Cart.Cart;
 import java.util.UUID;
 
 UUID userId = UUID.randomUUID();
