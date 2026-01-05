@@ -4,18 +4,14 @@ import java.util.UUID;
 /**
  * User class representing a user with personal information and unique identifier.
  * 
- * This class contains:
- * <ul>
- *   <li>Unique identifier (UUID) - must be provided when creating a user</li>
- *   <li>User name - the name of the user</li>
- *   <li>User email - the email address of the user</li>
- *   <li>User age - the age of the user (must be between 0 and 100)</li>
- * </ul>
+ * This class contains: Unique identifier (UUID) - must be provided when creating a user,
+ * User name - the name of the user, User email - the email address of the user,
+ * and User age - the age of the user (must be between 0 and 100).
  * 
- * <p>Each user instance requires a unique UUID to be provided upon creation,
+ * Each user instance requires a unique UUID to be provided upon creation,
  * which serves as a unique identifier for the user throughout the application.
  * 
- * <p>The class provides standard getter and setter methods for all properties,
+ * The class provides standard getter and setter methods for all properties,
  * with validation for the age field to ensure it remains within acceptable bounds.
  * 
  * @author debabrata
@@ -107,14 +103,11 @@ public class User {
 
     /**
      * Sets the age of the user.
-     * <p>The age must be:
-     * <ul>
-     *   <li>Non-negative (greater than or equal to 0)</li>
-     *   <li>Less than 100 (values 100 or greater are not set)</li>
-     *   <li>Greater than 0 (value 0 is not set)</li>
-     * </ul>
+     * The age must be: Non-negative (greater than or equal to 0),
+     * Less than 100 (values 100 or greater are not set),
+     * and Greater than 0 (value 0 is not set).
      * 
-     * <p>If the age is negative, an IllegalArgumentException is thrown.
+     * If the age is negative, an IllegalArgumentException is thrown.
      * If the age is 0 or 100 or greater, the age is not updated and remains unchanged.
      * 
      * @param age The age to set (must be between 1 and 99, inclusive)
@@ -140,15 +133,11 @@ public class User {
 
     /**
      * Creates and returns a guest user instance.
-     * <p>This is a static factory method that creates a predefined guest user with:
-     * <ul>
-     *   <li>Name: "Guest"</li>
-     *   <li>Email: "guest@example.com"</li>
-     *   <li>Age: 0</li>
-     *   <li>A unique UUID is automatically generated</li>
-     * </ul>
+     * This is a static factory method that creates a predefined guest user with:
+     * Name: "Guest", Email: "guest@example.com", Age: 0,
+     * and A unique UUID is automatically generated.
      * 
-     * <p>The guest user is typically used for unauthenticated or temporary user sessions.
+     * The guest user is typically used for unauthenticated or temporary user sessions.
      * 
      * @return A new User instance configured as a guest user (never null)
      */

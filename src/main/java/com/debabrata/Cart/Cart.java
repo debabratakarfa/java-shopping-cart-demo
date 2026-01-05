@@ -5,16 +5,12 @@ import java.util.UUID;
 /**
  * Cart class representing a shopping cart item with user and product information.
  * 
- * This class contains:
- * <ul>
- *   <li>Cart ID - the unique identifier of the cart item</li>
- *   <li>User ID - the unique identifier of the user who owns the cart item</li>
- *   <li>Product ID - the unique identifier of the product in the cart</li>
- *   <li>Price - the price per unit of the product</li>
- *   <li>Quantity - the quantity of the product in the cart</li>
- * </ul>
+ * This class contains: Cart ID (the unique identifier of the cart item),
+ * User ID (the unique identifier of the user who owns the cart item),
+ * Product ID (the unique identifier of the product in the cart),
+ * Price (the price per unit of the product), and Quantity (the quantity of the product in the cart).
  * 
- * <p>The class provides methods to calculate the total cart value based on
+ * The class provides methods to calculate the total cart value based on
  * the price and quantity of items in the cart.
  * 
  * @author debabrata
