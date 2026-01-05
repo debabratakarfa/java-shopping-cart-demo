@@ -27,8 +27,8 @@ public class Main {
         
         System.out.println(user); // Calls toString()
 
-        // Create Product with user info and product name
-        Product product = new Product("John", "john@example.com", "Laptop");
+        // Create Product with UUID, product name, and price
+        Product product = new Product(UUID.randomUUID(), "Laptop", 999.99);
         System.out.println(product); // Calls toString()
     }
 }
