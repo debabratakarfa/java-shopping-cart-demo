@@ -34,6 +34,9 @@ public class Cart {
     /** Quantity of the product in the cart (must be non-negative) */
     private int quantity;
     
+    /** Total cart value (price * quantity) */
+    private double totalCartValue;
+    
     /**
      * Default constructor that initializes all fields with default values.
      * <ul>
@@ -47,6 +50,7 @@ public class Cart {
         this.productId = null;
         this.price = 0.0;
         this.quantity = 0;
+        this.totalCartValue = 0.0;
     }
     
     /**
@@ -56,19 +60,25 @@ public class Cart {
      * @param productId The unique identifier of the product (can be null)
      * @param price The price per unit of the product (must be non-negative)
      * @param quantity The quantity of the product (must be non-negative)
-     * @throws IllegalArgumentException if price or quantity is negative
+     * @param totalCartValue The total cart value (price * quantity).
+     *                       Must be non-negative
+     * @throws IllegalArgumentException if price, quantity, or totalCartValue is negative
      */
-    public Cart(UUID userId, UUID productId, double price, int quantity) {
+    public Cart(UUID userId, UUID productId, double price, int quantity, double totalCartValue) {
         if (price < 0) {
             throw new IllegalArgumentException("Price cannot be negative: " + price);
         }
         if (quantity < 0) {
             throw new IllegalArgumentException("Quantity cannot be negative: " + quantity);
         }
+        if (totalCartValue < 0) {
+            throw new IllegalArgumentException("Total cart value cannot be negative: " + totalCartValue);
+        }
         this.userId = userId;
         this.productId = productId;
         this.price = price;
         this.quantity = quantity;
+        this.totalCartValue = totalCartValue;
     }
     
     /**
@@ -154,6 +164,29 @@ public class Cart {
     }
     
     /**
+     * Gets the total cart value (price * quantity).
+     * 
+     * @return The total cart value (always non-negative)
+     */
+    public double getTotalCartValue() {
+        return totalCartValue;
+    }
+    
+    /**
+     * Sets the total cart value.
+     * This method validates that the total cart value is non-negative.
+     * 
+     * @param totalCartValue The total cart value to set (must be non-negative)
+     * @throws IllegalArgumentException if totalCartValue is negative
+     */
+    public void setTotalCartValue(double totalCartValue) {
+        if (totalCartValue < 0) {
+            throw new IllegalArgumentException("Total cart value cannot be negative: " + totalCartValue);
+        }
+        this.totalCartValue = totalCartValue;
+    }
+    
+    /**
      * Calculates and returns the total cart value.
      * <p>The total is calculated as: price * quantity
      * 
@@ -171,16 +204,16 @@ public class Cart {
     
     /**
      * Returns a string representation of the Cart object.
-     * <p>The format includes all fields: userId, productId, price, quantity, and total value.
+     * <p>The format includes all fields: userId, productId, price, quantity, and totalCartValue.
      * 
      * @return A string representation of this Cart in the format:
-     *         "Cart{userId=<uuid>, productId=<uuid>, price=..., quantity=..., totalValue=...}"
+     *         "Cart{userId=<uuid>, productId=<uuid>, price=..., quantity=..., totalCartValue=...}"
      */
     @Override
     public String toString() {
         return "Cart{userId=" + userId + ", productId=" + productId + 
                ", price=" + price + ", quantity=" + quantity + 
-               ", totalValue=" + calculateCartTotalValue() + "}";
+               ", totalCartValue=" + totalCartValue + "}";
     }
 }
 
