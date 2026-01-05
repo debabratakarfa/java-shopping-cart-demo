@@ -153,5 +153,12 @@ public class UserTest {
         User guest = User.createGuest();
         assertFalse(guest.isAdult());
     }
+
+    @Test
+    void testNullAge() {
+        User userWithNullAge = new User(UUID.randomUUID(), "Test", "test@example.com", null);
+        assertNull(userWithNullAge.getAge());
+        assertFalse(userWithNullAge.isAdult(), "User with null age should not be considered an adult");
+    }
 }
 
