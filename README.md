@@ -34,6 +34,17 @@ This project serves as a learning resource for Java programming fundamentals. It
   - Instance methods (e.g., `isAdult()`)
   - Static factory method (`createGuest()`)
   - String representation (`toString()`)
+- **Product Class**: A Product model class representing products with:
+  - Unique UUID identifier (automatically generated)
+  - User information (name and email)
+  - Product name
+  - Multiple constructors for different use cases
+- **Cart Class**: A Cart model class representing shopping cart items with:
+  - User ID and Product ID references
+  - Price per unit
+  - Quantity
+  - Total cart value
+  - Methods to calculate and manage cart totals
 - **Comprehensive Test Suite**: Unit tests covering all User class functionality
 - **Maven Build System**: Standard Maven project structure for easy build and dependency management
 
@@ -56,9 +67,13 @@ com.debabrata/
     │       └── com/
     │           └── debabrata/
     │               ├── HelloWorld.java    # Simple Hello World example
-    │               ├── Main.java          # Main application demonstrating User class
-    │               └── Users/
-    │                   └── User.java      # User model class
+    │               ├── Main.java          # Main application demonstrating classes
+    │               ├── Users/
+    │               │   └── User.java      # User model class
+    │               ├── Products/
+    │               │   └── Product.java    # Product model class
+    │               └── Cart/
+    │                   └── Cart.java      # Cart model class
     └── test/
         └── java/
             └── com/
@@ -186,9 +201,63 @@ System.out.println(user.isAdult());  // Output: true
 User guest = User.createGuest();     // Creates guest user
 ```
 
+### Product (com.debabrata.Products.Product)
+
+A model class representing a product with user information and product details.
+
+**Properties:**
+- `id` (UUID): Unique identifier for the product (automatically generated)
+- `userName` (String): User's name associated with this product
+- `userEmail` (String): User's email associated with this product
+- `productName` (String): Name of the product
+
+**Methods:**
+- `Product()`: Default constructor that generates a UUID and initializes fields
+- `Product(String userName, String userEmail, String productName)`: Constructor with user and product info
+- `Product(UUID id, String userName, String userEmail, String productName)`: Constructor with specific UUID
+- `getId()`, `getUserName()`, `getUserEmail()`, `getProductName()`: Getter methods
+- `setUserName(String)`, `setUserEmail(String)`, `setProductName(String)`: Setter methods
+- `toString()`: Returns string representation of the product
+
+**Example:**
+```java
+Product product = new Product("John", "john@example.com", "Laptop");
+System.out.println(product.getId());        // Output: <UUID>
+System.out.println(product.getProductName()); // Output: Laptop
+```
+
+### Cart (com.debabrata.Cart.Cart)
+
+A model class representing a shopping cart item with user and product information, including pricing and quantity.
+
+**Properties:**
+- `userId` (UUID): Unique identifier of the user who owns the cart item
+- `productId` (UUID): Unique identifier of the product in the cart
+- `price` (double): Price per unit of the product (must be non-negative)
+- `quantity` (int): Quantity of the product in the cart (must be non-negative)
+- `totalCartValue` (double): Total cart value (price * quantity, must be non-negative)
+
+**Methods:**
+- `Cart()`: Default constructor that initializes all fields to default values
+- `Cart(UUID userId, UUID productId, double price, int quantity, double totalCartValue)`: Constructor with all fields
+- `getUserId()`, `getProductId()`, `getPrice()`, `getQuantity()`, `getTotalCartValue()`: Getter methods
+- `setUserId(UUID)`, `setProductId(UUID)`, `setPrice(double)`, `setQuantity(int)`, `setTotalCartValue(double)`: Setter methods
+  - `setPrice()`, `setQuantity()`, and `setTotalCartValue()` validate non-negative values
+- `calculateCartTotalValue()`: Calculates and returns total value (price * quantity)
+- `toString()`: Returns string representation of the cart
+
+**Example:**
+```java
+UUID userId = UUID.randomUUID();
+UUID productId = UUID.randomUUID();
+Cart cart = new Cart(userId, productId, 10.50, 3, 31.50);
+System.out.println(cart.getQuantity());           // Output: 3
+System.out.println(cart.calculateCartTotalValue()); // Output: 31.50
+```
+
 ### Main
 
-Demonstrates usage of the User class with various operations.
+Demonstrates usage of the User and Product classes with various operations.
 
 ## 💡 Usage Examples
 
@@ -236,6 +305,50 @@ User guest = User.createGuest();
 User user = new User("John", "john@example.com", 30);
 System.out.println(user);
 // Output: User{name='John', email='john@example.com', age=30}
+```
+
+### Creating a Product
+
+```java
+import com.debabrata.Products.Product;
+
+// Create a product
+Product product = new Product("John Doe", "john@example.com", "Laptop");
+
+// Access properties using getters
+UUID id = product.getId();
+String userName = product.getUserName();
+String productName = product.getProductName();
+
+// Modify properties using setters
+product.setProductName("Gaming Laptop");
+product.setUserName("Jane Doe");
+```
+
+### Creating a Cart Item
+
+```java
+import com.debabrata.Cart.Cart;
+import java.util.UUID;
+
+UUID userId = UUID.randomUUID();
+UUID productId = UUID.randomUUID();
+
+// Create a cart item
+Cart cart = new Cart(userId, productId, 10.50, 3, 31.50);
+
+// Access properties
+double price = cart.getPrice();
+int quantity = cart.getQuantity();
+double total = cart.getTotalCartValue();
+
+// Calculate total value
+double calculatedTotal = cart.calculateCartTotalValue();
+
+// Modify properties
+cart.setQuantity(5);
+cart.setPrice(12.00);
+cart.setTotalCartValue(60.00);
 ```
 
 ## 🛠️ Technologies Used
