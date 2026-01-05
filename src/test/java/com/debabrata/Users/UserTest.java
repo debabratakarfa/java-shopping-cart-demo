@@ -11,13 +11,14 @@ public class UserTest {
 
     @BeforeEach
     void setUp() {
-        user = new User("John Doe", "john@example.com", 30);
+        user = new User(UUID.randomUUID(), "John Doe", "john@example.com", 30);
     }
 
     @Test
     void testConstructor() {
-        User newUser = new User("Jane Doe", "jane@example.com", 25);
-        assertNotNull(newUser.getId());
+        UUID testUUID = UUID.randomUUID();
+        User newUser = new User(testUUID, "Jane Doe", "jane@example.com", 25);
+        assertEquals(testUUID, newUser.getId());
         assertEquals("Jane Doe", newUser.getName());
         assertEquals("jane@example.com", newUser.getEmail());
         assertEquals(25, newUser.getAge());
@@ -41,8 +42,8 @@ public class UserTest {
     
     @Test
     void testUniqueIds() {
-        User user1 = new User("User1", "user1@example.com", 25);
-        User user2 = new User("User2", "user2@example.com", 30);
+        User user1 = new User(UUID.randomUUID(), "User1", "user1@example.com", 25);
+        User user2 = new User(UUID.randomUUID(), "User2", "user2@example.com", 30);
         assertNotEquals(user1.getId(), user2.getId(), "Each user should have a unique UUID");
     }
 
@@ -110,19 +111,19 @@ public class UserTest {
 
     @Test
     void testIsAdultTrue() {
-        User adultUser = new User("Adult", "adult@example.com", 18);
+        User adultUser = new User(UUID.randomUUID(), "Adult", "adult@example.com", 18);
         assertTrue(adultUser.isAdult());
         
-        User olderAdult = new User("Older", "older@example.com", 25);
+        User olderAdult = new User(UUID.randomUUID(), "Older", "older@example.com", 25);
         assertTrue(olderAdult.isAdult());
     }
 
     @Test
     void testIsAdultFalse() {
-        User minorUser = new User("Minor", "minor@example.com", 17);
+        User minorUser = new User(UUID.randomUUID(), "Minor", "minor@example.com", 17);
         assertFalse(minorUser.isAdult());
         
-        User childUser = new User("Child", "child@example.com", 10);
+        User childUser = new User(UUID.randomUUID(), "Child", "child@example.com", 10);
         assertFalse(childUser.isAdult());
     }
 

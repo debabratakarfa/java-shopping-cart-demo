@@ -6,13 +6,13 @@ import java.util.UUID;
  * 
  * This class contains:
  * <ul>
- *   <li>Unique identifier (UUID) - automatically generated for each user</li>
+ *   <li>Unique identifier (UUID) - must be provided when creating a user</li>
  *   <li>User name - the name of the user</li>
  *   <li>User email - the email address of the user</li>
  *   <li>User age - the age of the user (must be between 0 and 100)</li>
  * </ul>
  * 
- * <p>Each user instance is automatically assigned a unique UUID upon creation,
+ * <p>Each user instance requires a unique UUID to be provided upon creation,
  * which serves as a unique identifier for the user throughout the application.
  * 
  * <p>The class provides standard getter and setter methods for all properties,
@@ -37,24 +37,7 @@ public class User {
     private Integer age;
 
     /**
-     * Constructor that creates a new User with the specified name, email, and age.
-     * A unique UUID is automatically generated for the user.
-     * 
-     * @param name The name of the user (can be null or empty)
-     * @param email The email address of the user (can be null or empty)
-     * @param age The age of the user (must be between 0 and 100)
-     */
-    public User(String name, String email, Integer age) {
-        this.id = UUID.randomUUID();
-        this.name = name;
-        this.email = email;
-        this.age = age;
-    }
-    
-    /**
      * Constructor that creates a new User with a specific UUID, name, email, and age.
-     * This constructor is useful when you need to set a specific UUID (e.g., when
-     * deserializing from a database or external source).
      * 
      * @param id The unique identifier for the user (must not be null)
      * @param name The name of the user (can be null or empty)
@@ -170,7 +153,7 @@ public class User {
      * @return A new User instance configured as a guest user (never null)
      */
     public static User createGuest() {
-        return new User("Guest", "guest@example.com", 0);
+        return new User(UUID.randomUUID(), "Guest", "guest@example.com", 0);
     }
     
     /**

@@ -2,12 +2,13 @@ package com.debabrata;
 
 import com.debabrata.Users.User;
 import com.debabrata.Products.Product;
+import java.util.UUID;
 
 // Using the class
 public class Main {
     public static void main(String[] args) {
         // Create object (like 'new User()' in PHP)
-        User user = new User("John", "john@example.com", 30);
+        User user = new User(UUID.randomUUID(), "John", "john@example.com", 30);
         
         // Access via getters (not direct property access)
         System.out.println(user.getName()); // John
