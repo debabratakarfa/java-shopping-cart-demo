@@ -35,17 +35,17 @@ This project serves as a learning resource for Java programming fundamentals. It
   - Static factory method (`createGuest()`)
   - String representation (`toString()`)
 - **Product Class**: A Product model class representing products with:
-  - Unique UUID identifier (automatically generated)
-  - User information (name and email)
+  - Unique UUID identifier (must be provided)
   - Product name
-  - Multiple constructors for different use cases
+  - Price (must be non-negative)
+  - Validation for price values
 - **Cart Class**: A Cart model class representing shopping cart items with:
-  - User ID and Product ID references
-  - Price per unit
-  - Quantity
-  - Total cart value
-  - Methods to calculate and manage cart totals
-- **Comprehensive Test Suite**: Unit tests covering all User class functionality
+  - Unique cart ID (UUID, automatically generated)
+  - User ID and Product ID references (as String)
+  - Price per unit (must be non-negative)
+  - Quantity (must be non-negative)
+  - Methods to calculate total cart value (price * quantity)
+- **Comprehensive Test Suite**: Unit tests covering User, Product, and Cart classes with extensive test coverage
 - **Maven Build System**: Standard Maven project structure for easy build and dependency management
 
 ## 📦 Prerequisites
@@ -65,7 +65,7 @@ com.expresscom/
     ├── main/
     │   └── java/
     │       └── com/
-    │           └── debabrata/
+    │           └── expresscom/
     │               ├── HelloWorld.java    # Simple Hello World example
     │               ├── Main.java          # Main application demonstrating classes
     │               ├── Users/
@@ -77,9 +77,13 @@ com.expresscom/
     └── test/
         └── java/
             └── com/
-                └── debabrata/
-                    └── Users/
-                        └── UserTest.java  # Unit tests for User class
+                └── expresscom/
+                    ├── Users/
+                    │   └── UserTest.java  # Unit tests for User class
+                    ├── Products/
+                    │   └── ProductTest.java  # Unit tests for Product class
+                    └── Cart/
+                        └── CartTest.java  # Unit tests for Cart class
 ```
 
 ## 🚀 Setup
@@ -160,7 +164,23 @@ To run tests with verbose output:
 mvn test -X
 ```
 
+To run a specific test class:
+
+```bash
+mvn test -Dtest=UserTest
+mvn test -Dtest=ProductTest
+mvn test -Dtest=CartTest
+```
+
 Test reports will be generated in `target/surefire-reports/`
+
+### Test Coverage
+
+The project includes comprehensive unit tests:
+
+- **UserTest**: Tests for User class including constructors, getters, setters, validation, and utility methods
+- **ProductTest**: Tests for Product class including constructors, getters, setters, price validation, and string representation
+- **CartTest**: Tests for Cart class including all constructors, getters, setters, validation, total calculation, and string representation
 
 ## 📚 Classes
 
@@ -176,54 +196,61 @@ A simple class demonstrating basic Java syntax and the entry point of a Java app
 
 ### User (com.expresscom.Users.User)
 
-A model class representing a user with name, email, and age properties.
+A model class representing a user with unique identifier, name, email, and age properties.
 
 **Properties:**
+- `id` (UUID): Unique identifier for the user (must be provided)
 - `name` (String): User's name
 - `email` (String): User's email address
-- `age` (int): User's age
+- `age` (Integer): User's age (nullable)
 
 **Methods:**
-- `User(String name, String email, int age)`: Constructor
-- `getName()`, `getEmail()`, `getAge()`: Getter methods
+- `User(UUID id, String name, String email, Integer age)`: Constructor that requires UUID
+- `getId()`, `getName()`, `getEmail()`, `getAge()`: Getter methods
 - `setName(String)`, `setEmail(String)`, `setAge(int)`: Setter methods
-  - `setAge()` validates age (must be positive and less than 100)
-- `isAdult()`: Returns `true` if age >= 18
-- `createGuest()`: Static factory method that returns a guest user
+  - `setAge()` validates age (must be between 1 and 99)
+- `isAdult()`: Returns `true` if age is not null and >= 18, `false` otherwise
+- `createGuest()`: Static factory method that returns a guest user with auto-generated UUID
 - `toString()`: Returns string representation of the user
 
 **Example:**
 ```java
-User user = new User("John Doe", "john@example.com", 30);
+import java.util.UUID;
+import com.expresscom.Users.User;
+
+User user = new User(UUID.randomUUID(), "John Doe", "john@example.com", 30);
 System.out.println(user.getName());  // Output: John Doe
 System.out.println(user.isAdult());  // Output: true
 
-User guest = User.createGuest();     // Creates guest user
+User guest = User.createGuest();     // Creates guest user with auto-generated UUID
 ```
 
 ### Product (com.expresscom.Products.Product)
 
-A model class representing a product with user information and product details.
+A model class representing a product with unique identifier, name, and price.
 
 **Properties:**
-- `id` (UUID): Unique identifier for the product (automatically generated)
-- `userName` (String): User's name associated with this product
-- `userEmail` (String): User's email associated with this product
+- `id` (UUID): Unique identifier for the product (must be provided)
 - `productName` (String): Name of the product
+- `price` (double): Price of the product (must be non-negative)
 
 **Methods:**
-- `Product()`: Default constructor that generates a UUID and initializes fields
-- `Product(String userName, String userEmail, String productName)`: Constructor with user and product info
-- `Product(UUID id, String userName, String userEmail, String productName)`: Constructor with specific UUID
-- `getId()`, `getUserName()`, `getUserEmail()`, `getProductName()`: Getter methods
-- `setUserName(String)`, `setUserEmail(String)`, `setProductName(String)`: Setter methods
+- `Product(UUID id, String productName, double price)`: Constructor that requires UUID
+  - Throws `IllegalArgumentException` if price is negative
+- `getId()`, `getProductName()`, `getPrice()`: Getter methods
+- `setProductName(String)`, `setPrice(double)`: Setter methods
+  - `setPrice()` validates that price is non-negative
 - `toString()`: Returns string representation of the product
 
 **Example:**
 ```java
-Product product = new Product("John", "john@example.com", "Laptop");
+import java.util.UUID;
+import com.expresscom.Products.Product;
+
+Product product = new Product(UUID.randomUUID(), "Laptop", 999.99);
 System.out.println(product.getId());        // Output: <UUID>
 System.out.println(product.getProductName()); // Output: Laptop
+System.out.println(product.getPrice());     // Output: 999.99
 ```
 
 ### Cart (com.expresscom.Cart.Cart)
@@ -231,26 +258,31 @@ System.out.println(product.getProductName()); // Output: Laptop
 A model class representing a shopping cart item with user and product information, including pricing and quantity.
 
 **Properties:**
-- `userId` (UUID): Unique identifier of the user who owns the cart item
-- `productId` (UUID): Unique identifier of the product in the cart
+- `cartId` (UUID): Unique identifier for the cart item (automatically generated)
+- `userId` (String): Unique identifier of the user who owns the cart item
+- `productId` (String): Unique identifier of the product in the cart
 - `price` (double): Price per unit of the product (must be non-negative)
 - `quantity` (int): Quantity of the product in the cart (must be non-negative)
-- `totalCartValue` (double): Total cart value (price * quantity, must be non-negative)
 
 **Methods:**
-- `Cart()`: Default constructor that initializes all fields to default values
-- `Cart(UUID userId, UUID productId, double price, int quantity, double totalCartValue)`: Constructor with all fields
-- `getUserId()`, `getProductId()`, `getPrice()`, `getQuantity()`, `getTotalCartValue()`: Getter methods
-- `setUserId(UUID)`, `setProductId(UUID)`, `setPrice(double)`, `setQuantity(int)`, `setTotalCartValue(double)`: Setter methods
-  - `setPrice()`, `setQuantity()`, and `setTotalCartValue()` validate non-negative values
+- `Cart()`: Default constructor that initializes all fields to default values and auto-generates cartId
+- `Cart(String userId, String productId, double price, int quantity)`: Constructor with user/product IDs, price, and quantity (auto-generates cartId)
+- `Cart(UUID cartId, String userId, String productId, double price, int quantity)`: Constructor with all fields including specific cartId
+  - Both constructors throw `IllegalArgumentException` if price or quantity is negative
+- `getCartId()`, `getUserId()`, `getProductId()`, `getPrice()`, `getQuantity()`: Getter methods
+- `setUserId(String)`, `setProductId(String)`, `setPrice(double)`, `setQuantity(int)`: Setter methods
+  - `setPrice()` and `setQuantity()` validate non-negative values
 - `calculateCartTotalValue()`: Calculates and returns total value (price * quantity)
-- `toString()`: Returns string representation of the cart
+- `toString()`: Returns string representation of the cart including calculated total
 
 **Example:**
 ```java
-UUID userId = UUID.randomUUID();
-UUID productId = UUID.randomUUID();
-Cart cart = new Cart(userId, productId, 10.50, 3, 31.50);
+import java.util.UUID;
+import com.expresscom.Cart.Cart;
+
+String userId = UUID.randomUUID().toString();
+String productId = UUID.randomUUID().toString();
+Cart cart = new Cart(userId, productId, 10.50, 3);
 System.out.println(cart.getQuantity());           // Output: 3
 System.out.println(cart.calculateCartTotalValue()); // Output: 31.50
 ```
@@ -265,14 +297,16 @@ Demonstrates usage of the User and Product classes with various operations.
 
 ```java
 import com.expresscom.Users.User;
+import java.util.UUID;
 
-// Create a user
-User user = new User("John Doe", "john@example.com", 30);
+// Create a user (UUID is required)
+User user = new User(UUID.randomUUID(), "John Doe", "john@example.com", 30);
 
 // Access properties using getters
+UUID id = user.getId();
 String name = user.getName();
 String email = user.getEmail();
-int age = user.getAge();
+Integer age = user.getAge();
 
 // Modify properties using setters
 user.setName("Jane Doe");
@@ -302,27 +336,31 @@ User guest = User.createGuest();
 ### String Representation
 
 ```java
-User user = new User("John", "john@example.com", 30);
+import java.util.UUID;
+import com.expresscom.Users.User;
+
+User user = new User(UUID.randomUUID(), "John", "john@example.com", 30);
 System.out.println(user);
-// Output: User{name='John', email='john@example.com', age=30}
+// Output: User{id=<uuid>, name='John', email='john@example.com', age=30}
 ```
 
 ### Creating a Product
 
 ```java
 import com.expresscom.Products.Product;
+import java.util.UUID;
 
-// Create a product
-Product product = new Product("John Doe", "john@example.com", "Laptop");
+// Create a product (UUID is required)
+Product product = new Product(UUID.randomUUID(), "Laptop", 999.99);
 
 // Access properties using getters
 UUID id = product.getId();
-String userName = product.getUserName();
 String productName = product.getProductName();
+double price = product.getPrice();
 
 // Modify properties using setters
 product.setProductName("Gaming Laptop");
-product.setUserName("Jane Doe");
+product.setPrice(1299.99);
 ```
 
 ### Creating a Cart Item
@@ -331,24 +369,26 @@ product.setUserName("Jane Doe");
 import com.expresscom.Cart.Cart;
 import java.util.UUID;
 
-UUID userId = UUID.randomUUID();
-UUID productId = UUID.randomUUID();
+String userId = UUID.randomUUID().toString();
+String productId = UUID.randomUUID().toString();
 
-// Create a cart item
-Cart cart = new Cart(userId, productId, 10.50, 3, 31.50);
+// Create a cart item (cartId is auto-generated)
+Cart cart = new Cart(userId, productId, 10.50, 3);
 
 // Access properties
+UUID cartId = cart.getCartId();
+String userIdFromCart = cart.getUserId();
+String productIdFromCart = cart.getProductId();
 double price = cart.getPrice();
 int quantity = cart.getQuantity();
-double total = cart.getTotalCartValue();
 
 // Calculate total value
-double calculatedTotal = cart.calculateCartTotalValue();
+double total = cart.calculateCartTotalValue(); // Returns 31.50
 
 // Modify properties
 cart.setQuantity(5);
 cart.setPrice(12.00);
-cart.setTotalCartValue(60.00);
+double newTotal = cart.calculateCartTotalValue(); // Returns 60.00
 ```
 
 ## 🛠️ Technologies Used
@@ -362,8 +402,12 @@ cart.setTotalCartValue(60.00);
 
 - The project uses Java 25. If you're using a different Java version, update the `<maven.compiler.source>` and `<maven.compiler.target>` properties in `pom.xml`
 - All source code follows Java naming conventions
-- The User class demonstrates encapsulation with private fields and public getter/setter methods
-- Age validation in `setAge()` throws `IllegalArgumentException` for negative values
+- All classes demonstrate encapsulation with private fields and public getter/setter methods
+- The User class requires a UUID to be provided when creating instances (no auto-generation)
+- The User class `age` field is nullable (`Integer`), and `isAdult()` safely handles null values
+- Product and Cart classes validate that price and quantity values are non-negative
+- Cart class automatically generates a unique cartId UUID unless explicitly provided
+- All validation methods throw `IllegalArgumentException` for invalid values
 
 ## 🤝 Contributing
 
