@@ -7,6 +7,7 @@ import java.util.UUID;
  * 
  * This class contains:
  * <ul>
+ *   <li>Cart ID - the unique identifier of the cart item</li>
  *   <li>User ID - the unique identifier of the user who owns the cart item</li>
  *   <li>Product ID - the unique identifier of the product in the cart</li>
  *   <li>Price - the price per unit of the product</li>
@@ -22,11 +23,14 @@ import java.util.UUID;
  */
 public class Cart {
     
+    /** Unique identifier for the cart item (immutable once set) */
+    private UUID cartId;
+    
     /** Unique identifier of the user who owns this cart item */
-    private UUID userId;
+    private String userId;
     
     /** Unique identifier of the product in the cart */
-    private UUID productId;
+    private String productId;
     
     /** Price per unit of the product (must be non-negative) */
     private double price;
@@ -34,86 +38,115 @@ public class Cart {
     /** Quantity of the product in the cart (must be non-negative) */
     private int quantity;
     
-    /** Total cart value (price * quantity) */
-    private double totalCartValue;
-    
     /**
      * Default constructor that initializes all fields with default values.
-     * <ul>
-     *   <li>UUIDs are initialized to null</li>
-     *   <li>Price is initialized to 0.0</li>
-     *   <li>Quantity is initialized to 0</li>
-     * </ul>
      */
     public Cart() {
-        this.userId = null;
-        this.productId = null;
+        this.cartId = UUID.randomUUID();
+        this.userId = "";
+        this.productId = "";
         this.price = 0.0;
         this.quantity = 0;
-        this.totalCartValue = 0.0;
     }
     
     /**
      * Constructor that initializes all fields with provided values.
+     * A unique cart ID is automatically generated.
      * 
-     * @param userId The unique identifier of the user (can be null)
-     * @param productId The unique identifier of the product (can be null)
+     * @param userId The unique identifier of the user
+     * @param productId The unique identifier of the product
      * @param price The price per unit of the product (must be non-negative)
      * @param quantity The quantity of the product (must be non-negative)
-     * @param totalCartValue The total cart value (price * quantity).
-     *                       Must be non-negative
-     * @throws IllegalArgumentException if price, quantity, or totalCartValue is negative
+     * @throws IllegalArgumentException if price or quantity is negative
      */
-    public Cart(UUID userId, UUID productId, double price, int quantity, double totalCartValue) {
+    public Cart(String userId, String productId, double price, int quantity) {
+        this.cartId = UUID.randomUUID();
+        validatePriceAndQuantity(price, quantity);
+        this.userId = userId;
+        this.productId = productId;
+        this.price = price;
+        this.quantity = quantity;
+    }
+    
+    /**
+     * Constructor that initializes all fields including a specific cart ID.
+     * This constructor is useful when you need to set a specific cart ID (e.g., when
+     * deserializing from a database or external source).
+     * 
+     * @param cartId The unique identifier for the cart item (must not be null)
+     * @param userId The unique identifier of the user
+     * @param productId The unique identifier of the product
+     * @param price The price per unit of the product (must be non-negative)
+     * @param quantity The quantity of the product (must be non-negative)
+     * @throws IllegalArgumentException if price or quantity is negative
+     */
+    public Cart(UUID cartId, String userId, String productId, double price, int quantity) {
+        this.cartId = cartId;
+        validatePriceAndQuantity(price, quantity);
+        this.userId = userId;
+        this.productId = productId;
+        this.price = price;
+        this.quantity = quantity;
+    }
+    
+    /**
+     * Validates that price and quantity are non-negative.
+     * 
+     * @param price The price to validate
+     * @param quantity The quantity to validate
+     * @throws IllegalArgumentException if price or quantity is negative
+     */
+    private void validatePriceAndQuantity(double price, int quantity) {
         if (price < 0) {
             throw new IllegalArgumentException("Price cannot be negative: " + price);
         }
         if (quantity < 0) {
             throw new IllegalArgumentException("Quantity cannot be negative: " + quantity);
         }
-        if (totalCartValue < 0) {
-            throw new IllegalArgumentException("Total cart value cannot be negative: " + totalCartValue);
-        }
-        this.userId = userId;
-        this.productId = productId;
-        this.price = price;
-        this.quantity = quantity;
-        this.totalCartValue = totalCartValue;
+    }
+    
+    /**
+     * Gets the unique identifier (UUID) of the cart item.
+     * 
+     * @return The UUID of the cart item (never null)
+     */
+    public UUID getCartId() {
+        return cartId;
     }
     
     /**
      * Gets the user ID associated with this cart item.
      * 
-     * @return The UUID of the user who owns this cart item (may be null)
+     * @return The user ID who owns this cart item
      */
-    public UUID getUserId() {
+    public String getUserId() {
         return userId;
     }
     
     /**
      * Sets the user ID associated with this cart item.
      * 
-     * @param userId The UUID of the user to set (can be null)
+     * @param userId The user ID to set
      */
-    public void setUserId(UUID userId) {
+    public void setUserId(String userId) {
         this.userId = userId;
     }
     
     /**
      * Gets the product ID associated with this cart item.
      * 
-     * @return The UUID of the product in the cart (may be null)
+     * @return The product ID in the cart
      */
-    public UUID getProductId() {
+    public String getProductId() {
         return productId;
     }
     
     /**
      * Sets the product ID associated with this cart item.
      * 
-     * @param productId The UUID of the product to set (can be null)
+     * @param productId The product ID to set
      */
-    public void setProductId(UUID productId) {
+    public void setProductId(String productId) {
         this.productId = productId;
     }
     
@@ -164,29 +197,6 @@ public class Cart {
     }
     
     /**
-     * Gets the total cart value (price * quantity).
-     * 
-     * @return The total cart value (always non-negative)
-     */
-    public double getTotalCartValue() {
-        return totalCartValue;
-    }
-    
-    /**
-     * Sets the total cart value.
-     * This method validates that the total cart value is non-negative.
-     * 
-     * @param totalCartValue The total cart value to set (must be non-negative)
-     * @throws IllegalArgumentException if totalCartValue is negative
-     */
-    public void setTotalCartValue(double totalCartValue) {
-        if (totalCartValue < 0) {
-            throw new IllegalArgumentException("Total cart value cannot be negative: " + totalCartValue);
-        }
-        this.totalCartValue = totalCartValue;
-    }
-    
-    /**
      * Calculates and returns the total cart value.
      * <p>The total is calculated as: price * quantity
      * 
@@ -204,16 +214,16 @@ public class Cart {
     
     /**
      * Returns a string representation of the Cart object.
-     * <p>The format includes all fields: userId, productId, price, quantity, and totalCartValue.
+     * <p>The format includes all fields: cartId, userId, productId, price, quantity, and totalCartValue.
      * 
      * @return A string representation of this Cart in the format:
-     *         "Cart{userId=<uuid>, productId=<uuid>, price=..., quantity=..., totalCartValue=...}"
+     *         "Cart{cartId=<uuid>, userId=..., productId=..., price=..., quantity=..., totalCartValue=...}"
      */
     @Override
     public String toString() {
-        return "Cart{userId=" + userId + ", productId=" + productId + 
-               ", price=" + price + ", quantity=" + quantity + 
-               ", totalCartValue=" + totalCartValue + "}";
+        return "Cart{cartId=" + cartId + ", userId='" + userId + "', productId='" + productId + 
+               "', price=" + price + ", quantity=" + quantity + 
+               ", totalCartValue=" + calculateCartTotalValue() + "}";
     }
 }
 
