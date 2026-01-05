@@ -5,15 +5,7 @@ import java.util.UUID;
 /**
  * Product class representing a cart item with user information and product details.
  * 
- * This class contains:
- * <ul>
- *   <li>Unique identifier (UUID) - automatically generated for each product</li>
- *   <li>User information (name and email)</li>
- *   <li>Product information (product name and quantity)</li>
- *   <li>Total cart value (calculated or provided)</li>
- * </ul>
- * 
- * <p>Each product instance is automatically assigned a unique UUID upon creation,
+ * Each product instance is automatically assigned a unique UUID upon creation,
  * which serves as a unique identifier for the product throughout the application.
  * 
  * @author debabrata
@@ -42,12 +34,6 @@ public class Product {
     /**
      * Default constructor that initializes all fields with default values.
      * A unique UUID is automatically generated for the product.
-     * <ul>
-     *   <li>UUID is automatically generated</li>
-     *   <li>Strings are initialized to empty strings</li>
-     *   <li>Quantity is initialized to 0</li>
-     *   <li>Total cart value is initialized to 0.0</li>
-     * </ul>
      */
     public Product() {
         this.id = UUID.randomUUID();
