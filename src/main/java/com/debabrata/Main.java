@@ -11,14 +11,14 @@ public class Main {
         User user = new User(UUID.randomUUID(), "John", "john@example.com", 30);
         
         // Access via getters (not direct property access)
-        System.out.println("Hi " user.getName()); // Hi John
+        System.out.println("Hi " + user.getName()); // Hi John
         
         // Modify via setters
         user.setAge(31);
         
         // Call methods
         if (user.isAdult()) {
-            System.out.println(user.getName " is an Adult user");
+            System.out.println(user.getName() + " is an Adult user");
         }
         
         // Static method - called on class, not instance
