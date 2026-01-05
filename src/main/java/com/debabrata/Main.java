@@ -23,9 +23,9 @@ public class Main {
         
         // Static method - called on class, not instance
         User guest = User.createGuest();
+        System.out.println(guest); // Calls toString() for guest
         
         System.out.println(user); // Calls toString()
-        System.out.println(guest); // Calls toString() for guest
 
         // Create Product with user info and product name
         Product product = new Product("John", "john@example.com", "Laptop");
