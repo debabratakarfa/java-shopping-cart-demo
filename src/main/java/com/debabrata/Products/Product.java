@@ -1,19 +1,28 @@
 package com.debabrata.Products;
 
+import java.util.UUID;
+
 /**
  * Product class representing a cart item with user information and product details.
  * 
  * This class contains:
  * <ul>
+ *   <li>Unique identifier (UUID) - automatically generated for each product</li>
  *   <li>User information (name and email)</li>
  *   <li>Product information (product name and quantity)</li>
  *   <li>Total cart value (calculated or provided)</li>
  * </ul>
  * 
+ * <p>Each product instance is automatically assigned a unique UUID upon creation,
+ * which serves as a unique identifier for the product throughout the application.
+ * 
  * @author debabrata
  * @version 1.0
  */
 public class Product {
+    
+    /** Unique identifier for the product (immutable once set) */
+    private UUID id;
     
     /** User's name associated with this product/cart item */
     private String userName;
@@ -32,13 +41,16 @@ public class Product {
     
     /**
      * Default constructor that initializes all fields with default values.
+     * A unique UUID is automatically generated for the product.
      * <ul>
+     *   <li>UUID is automatically generated</li>
      *   <li>Strings are initialized to empty strings</li>
      *   <li>Quantity is initialized to 0</li>
      *   <li>Total cart value is initialized to 0.0</li>
      * </ul>
      */
     public Product() {
+        this.id = UUID.randomUUID();
         this.userName = "";
         this.userEmail = "";
         this.productName = "";
@@ -48,15 +60,18 @@ public class Product {
     
     /**
      * Constructor that initializes all fields with provided values.
+     * A unique UUID is automatically generated for the product.
      * 
      * @param userName The name of the user associated with this product
      * @param userEmail The email of the user associated with this product
      * @param productName The name of the product
      * @param quantity The quantity of the product (must be non-negative)
-     * @param totalCartValue The total cart value (price * quantity, must be non-negative)
+     * @param totalCartValue The total cart value (price * quantity).
+     *                       Must be non-negative
      * @throws IllegalArgumentException if quantity or totalCartValue is negative
      */
     public Product(String userName, String userEmail, String productName, int quantity, double totalCartValue) {
+        this.id = UUID.randomUUID();
         if (quantity < 0) {
             throw new IllegalArgumentException("Quantity cannot be negative: " + quantity);
         }
@@ -68,6 +83,44 @@ public class Product {
         this.productName = productName;
         this.quantity = quantity;
         this.totalCartValue = totalCartValue;
+    }
+    
+    /**
+     * Constructor that initializes all fields including a specific UUID.
+     * This constructor is useful when you need to set a specific UUID (e.g., when
+     * deserializing from a database or external source).
+     * 
+     * @param id The unique identifier for the product (must not be null)
+     * @param userName The name of the user associated with this product
+     * @param userEmail The email of the user associated with this product
+     * @param productName The name of the product
+     * @param quantity The quantity of the product (must be non-negative)
+     * @param totalCartValue The total cart value (price * quantity).
+     *                       Must be non-negative
+     * @throws IllegalArgumentException if quantity or totalCartValue is negative
+     */
+    public Product(UUID id, String userName, String userEmail, String productName, int quantity, double totalCartValue) {
+        this.id = id;
+        if (quantity < 0) {
+            throw new IllegalArgumentException("Quantity cannot be negative: " + quantity);
+        }
+        if (totalCartValue < 0) {
+            throw new IllegalArgumentException("Total cart value cannot be negative: " + totalCartValue);
+        }
+        this.userName = userName;
+        this.userEmail = userEmail;
+        this.productName = productName;
+        this.quantity = quantity;
+        this.totalCartValue = totalCartValue;
+    }
+    
+    /**
+     * Gets the unique identifier (UUID) of the product.
+     * 
+     * @return The UUID of the product (never null)
+     */
+    public UUID getId() {
+        return id;
     }
     
     /**
@@ -184,14 +237,14 @@ public class Product {
     
     /**
      * Returns a string representation of the Product object.
-     * The format includes all fields: userName, userEmail, productName, quantity, and totalCartValue.
+     * The format includes all fields: id, userName, userEmail, productName, quantity, and totalCartValue.
      * 
      * @return A string representation of this Product in the format:
-     *         "Product{userName='...', userEmail='...', productName='...', quantity=..., totalCartValue=...}"
+     *         "Product{id=<uuid>, userName='...', userEmail='...', productName='...', quantity=..., totalCartValue=...}"
      */
     @Override
     public String toString() {
-        return "Product{userName='" + userName + "', userEmail='" + userEmail + 
+        return "Product{id=" + id + ", userName='" + userName + "', userEmail='" + userEmail + 
                "', productName='" + productName + "', quantity=" + quantity + 
                ", totalCartValue=" + totalCartValue + "}";
     }
