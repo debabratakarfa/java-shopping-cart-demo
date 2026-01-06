@@ -39,9 +39,9 @@ public class Main {
 
         System.out.println(user.getName() + " (" + user.getId() + ")" + ", your Cart details here.");
         System.out.println("Product Name: " + product.getProductName() + " (" + product.getId() + ")");
-        System.out.println("Product Price: " + product.getPrice() + " per unit");
+        System.out.println("Product Price: $" + String.format("%.2f", product.getPrice()) + " per unit");
         System.out.println("Product Quantity: " + cart.getQuantity());
-        System.out.println("Cart total value: " + cart.calculateCartTotalValue());
+        System.out.println("Cart total value: $" + String.format("%.2f", cart.calculateCartTotalValue()));
 
         // Create Coupon with 10% discount
         Coupon discountCoupon = new Coupon(
@@ -56,7 +56,29 @@ public class Main {
         System.out.println("Coupon Name: " + discountCoupon.getName());
         System.out.println("Coupon Description: " + discountCoupon.getDescription());
         System.out.println("Coupon Condition: " + discountCoupon.getCondition());
-        System.out.println("Minimum Cart Value: $" + discountCoupon.getMinimumCartValue());
+        System.out.println("Minimum Cart Value: $" + String.format("%.2f", discountCoupon.getMinimumCartValue()));
+
+        // Apply coupon to cart and recalculate
+        double cartTotal = cart.calculateCartTotalValue();
+        double discountedTotal = cartTotal;
+        boolean couponApplied = false;
+
+        // Check if cart meets minimum cart value requirement
+        if (cartTotal >= discountCoupon.getMinimumCartValue()) {
+            // Apply 10% discount (assuming 10% based on coupon name)
+            discountedTotal = cartTotal * 0.9; // 10% off
+            couponApplied = true;
+            
+            System.out.println("\nCoupon Applied Successfully!");
+            System.out.println("Original Cart Total: $" + String.format("%.2f", cartTotal));
+            System.out.println("Discount (10%): -$" + String.format("%.2f", (cartTotal - discountedTotal)));
+            System.out.println("Final Cart Total: $" + String.format("%.2f", discountedTotal));
+        } else {
+            System.out.println("\nCoupon Cannot Be Applied!");
+            System.out.println("Cart Total: $" + String.format("%.2f", cartTotal));
+            System.out.println("Minimum Required: $" + String.format("%.2f", discountCoupon.getMinimumCartValue()));
+            System.out.println("Shortfall: $" + String.format("%.2f", (discountCoupon.getMinimumCartValue() - cartTotal)));
+        }
 
     }
 }
