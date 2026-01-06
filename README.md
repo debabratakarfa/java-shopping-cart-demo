@@ -45,7 +45,12 @@ This project serves as a learning resource for Java programming fundamentals. It
   - Price per unit (must be non-negative)
   - Quantity (must be non-negative)
   - Methods to calculate total cart value (price * quantity)
-- **Comprehensive Test Suite**: Unit tests covering User, Product, and Cart classes with extensive test coverage
+- **Coupon Class**: A Coupon model class representing discount coupons with:
+  - Unique coupon ID (UUID, automatically generated)
+  - Coupon name, description, and condition
+  - Minimum cart value required to use the coupon (must be non-negative)
+  - Validation for all parameters
+- **Comprehensive Test Suite**: Unit tests covering User, Product, Cart, and Coupon classes with extensive test coverage
 - **Maven Build System**: Standard Maven project structure for easy build and dependency management
 
 ## 📦 Prerequisites
@@ -72,8 +77,10 @@ com.expresscom/
     │               │   └── User.java      # User model class
     │               ├── Products/
     │               │   └── Product.java    # Product model class
-    │               └── Cart/
-    │                   └── Cart.java      # Cart model class
+    │               ├── Cart/
+    │               │   └── Cart.java      # Cart model class
+    │               └── Coupons/
+    │                   └── Coupon.java    # Coupon model class
     └── test/
         └── java/
             └── com/
@@ -82,8 +89,10 @@ com.expresscom/
                     │   └── UserTest.java  # Unit tests for User class
                     ├── Products/
                     │   └── ProductTest.java  # Unit tests for Product class
-                    └── Cart/
-                        └── CartTest.java  # Unit tests for Cart class
+                    ├── Cart/
+                    │   └── CartTest.java  # Unit tests for Cart class
+                    └── Coupons/
+                        └── CouponTest.java  # Unit tests for Coupon class
 ```
 
 ## 🚀 Setup
@@ -170,6 +179,7 @@ To run a specific test class:
 mvn test -Dtest=UserTest
 mvn test -Dtest=ProductTest
 mvn test -Dtest=CartTest
+mvn test -Dtest=CouponTest
 ```
 
 Test reports will be generated in `target/surefire-reports/`
@@ -181,6 +191,7 @@ The project includes comprehensive unit tests:
 - **UserTest**: Tests for User class including constructors, getters, setters, validation, and utility methods
 - **ProductTest**: Tests for Product class including constructors, getters, setters, price validation, and string representation
 - **CartTest**: Tests for Cart class including all constructors, getters, setters, validation, total calculation, and string representation
+- **CouponTest**: Tests for Coupon class including constructors, getters, setters, validation for all parameters, and string representation
 
 ## 📚 Classes
 
@@ -287,9 +298,47 @@ System.out.println(cart.getQuantity());           // Output: 3
 System.out.println(cart.calculateCartTotalValue()); // Output: 31.50
 ```
 
+### Coupon (com.expresscom.Coupons.Coupon)
+
+A model class representing a discount coupon with identifier, name, description, condition, and minimum cart value requirements.
+
+**Properties:**
+- `couponId` (UUID): Unique identifier for coupon (automatically generated)
+- `name` (String): Display name of the coupon
+- `description` (String): Detailed description of the coupon
+- `condition` (String): Conditions that must be met to use the coupon
+- `minimumCartValue` (double): Minimum cart value required to use the coupon (must be non-negative)
+
+**Methods:**
+- `Coupon()`: Default constructor that initializes all fields to default values and auto-generates couponId
+- `Coupon(String name, String description, String condition, double minimumCartValue)`: Constructor with coupon details (auto-generates couponId)
+- `Coupon(UUID couponId, String name, String description, String condition, double minimumCartValue)`: Constructor with all fields including specific couponId
+  - All constructors throw `IllegalArgumentException` if minimumCartValue is negative or any string parameter is null
+- `getCouponId()`, `getName()`, `getDescription()`, `getCondition()`, `getMinimumCartValue()`: Getter methods
+- `setName(String)`, `setDescription(String)`, `setCondition(String)`, `setMinimumCartValue(double)`: Setter methods
+  - String setters validate non-null values
+  - `setMinimumCartValue()` validates non-negative values
+- `toString()`: Returns string representation of coupon including all fields
+
+**Example:**
+```java
+import com.expresscom.Coupons.Coupon;
+
+// Create a coupon (couponId is auto-generated)
+Coupon coupon = new Coupon(
+    "SAVE10", 
+    "10% Discount Coupon", 
+    "Get 10% off on your total purchase.", 
+    50.0
+);
+
+System.out.println(coupon.getName());              // Output: SAVE10
+System.out.println(coupon.getMinimumCartValue()); // Output: 50.0
+```
+
 ### Main
 
-Demonstrates usage of the User and Product classes with various operations.
+Demonstrates usage of User, Product, Cart, and Coupon classes with various operations including coupon application and cart total calculation with discounts.
 
 ## 💡 Usage Examples
 
@@ -363,32 +412,51 @@ product.setProductName("Gaming Laptop");
 product.setPrice(1299.99);
 ```
 
-### Creating a Cart Item
+### Creating a Coupon
 
 ```java
+import com.expresscom.Coupons.Coupon;
+
+// Create a coupon (couponId is auto-generated)
+Coupon coupon = new Coupon(
+    "SAVE10", 
+    "10% Discount Coupon", 
+    "Get 10% off on your total purchase.", 
+    50.0
+);
+
+// Access properties using getters
+UUID couponId = coupon.getCouponId();
+String name = coupon.getName();
+String description = coupon.getDescription();
+String condition = coupon.getCondition();
+double minimumCartValue = coupon.getMinimumCartValue();
+
+// Modify properties using setters
+coupon.setName("SAVE15");
+coupon.setDescription("15% Discount Coupon");
+coupon.setMinimumCartValue(75.0);
+```
+
+### Applying Coupon to Cart
+
+```java
+import com.expresscom.Coupons.Coupon;
 import com.expresscom.Cart.Cart;
-import java.util.UUID;
 
-String userId = UUID.randomUUID().toString();
-String productId = UUID.randomUUID().toString();
+// Create cart and coupon
+Cart cart = new Cart(userId, productId, 999.99, 2); // Total: $1999.98
+Coupon coupon = new Coupon("SAVE10", "10% Discount", "10% off", 1000.0);
 
-// Create a cart item (cartId is auto-generated)
-Cart cart = new Cart(userId, productId, 10.50, 3);
-
-// Access properties
-UUID cartId = cart.getCartId();
-String userIdFromCart = cart.getUserId();
-String productIdFromCart = cart.getProductId();
-double price = cart.getPrice();
-int quantity = cart.getQuantity();
-
-// Calculate total value
-double total = cart.calculateCartTotalValue(); // Returns 31.50
-
-// Modify properties
-cart.setQuantity(5);
-cart.setPrice(12.00);
-double newTotal = cart.calculateCartTotalValue(); // Returns 60.00
+// Check if coupon can be applied
+double cartTotal = cart.calculateCartTotalValue();
+if (cartTotal >= coupon.getMinimumCartValue()) {
+    double discountedTotal = cartTotal * 0.9; // Apply 10% discount
+    System.out.println("Original: $" + cartTotal);
+    System.out.println("Discounted: $" + discountedTotal);
+} else {
+    System.out.println("Cart total doesn't meet minimum requirement");
+}
 ```
 
 ## 🛠️ Technologies Used
@@ -400,14 +468,17 @@ double newTotal = cart.calculateCartTotalValue(); // Returns 60.00
 
 ## 📝 Notes
 
-- The project uses Java 25. If you're using a different Java version, update the `<maven.compiler.source>` and `<maven.compiler.target>` properties in `pom.xml`
+- The project uses Java 25. If you're using a different Java version, update `<maven.compiler.source>` and `<maven.compiler.target>` properties in `pom.xml`
 - All source code follows Java naming conventions
 - All classes demonstrate encapsulation with private fields and public getter/setter methods
 - The User class requires a UUID to be provided when creating instances (no auto-generation)
 - The User class `age` field is nullable (`Integer`), and `isAdult()` safely handles null values
 - Product and Cart classes validate that price and quantity values are non-negative
 - Cart class automatically generates a unique cartId UUID unless explicitly provided
+- Coupon class automatically generates a unique couponId UUID unless explicitly provided
+- Coupon class validates that minimum cart value is non-negative and all string parameters are non-null
 - All validation methods throw `IllegalArgumentException` for invalid values
+- The Main application demonstrates a complete e-commerce workflow with coupon application logic
 
 ## 🤝 Contributing
 
