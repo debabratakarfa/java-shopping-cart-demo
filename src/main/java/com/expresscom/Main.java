@@ -11,18 +11,18 @@ public class Main {
     public static void main(String[] args) {
         // Create object (like 'new User()' in PHP)
         User user = new User(UUID.randomUUID(), "John", "john@example.com", 30);
-        
+
         // Access via getters (not direct property access)
         System.out.println("\nHi " + user.getName() + "\n"); // Hi John
-        
+
         // Modify via setters
         user.setAge(31);
-        
+
         // Call methods
         if (user.isAdult()) {
             System.out.println(user.getName() + " is an adult\n");
         }
-        
+
         // Static method - called on class, not instance
         User guest = User.createGuest();
 
@@ -31,10 +31,10 @@ public class Main {
 
         // Create Cart with userId, productId, price, and quantity
         Cart cart = new Cart(
-            user.getId().toString(),  // userId from User
-            product.getId().toString(), // productId from Product
-            product.getPrice(),        // price from Product
-            2                          // quantity
+                user.getId().toString(), // userId from User
+                product.getId().toString(), // productId from Product
+                product.getPrice(), // price from Product
+                2 // quantity
         );
 
         System.out.println(user.getName() + " (" + user.getId() + ")" + ", your Cart details here.");
@@ -45,11 +45,10 @@ public class Main {
 
         // Create Coupon with 10% discount
         Coupon discountCoupon = new Coupon(
-            "SAVE10", 
-            "Large Purchase Discount Coupon", 
-            "Get 10% off on your total purchase.",
-            1000.0
-        );
+                "SAVE10",
+                "Large Purchase Discount Coupon",
+                "Get 10% off on your total purchase.",
+                1000.0);
 
         System.out.println("\nCoupon Details:");
         System.out.println("Coupon ID: " + discountCoupon.getCouponId());
@@ -61,14 +60,12 @@ public class Main {
         // Apply coupon to cart and recalculate
         double cartTotal = cart.calculateCartTotalValue();
         double discountedTotal = cartTotal;
-        boolean couponApplied = false;
 
         // Check if cart meets minimum cart value requirement
         if (cartTotal >= discountCoupon.getMinimumCartValue()) {
             // Apply 10% discount (assuming 10% based on coupon name)
             discountedTotal = cartTotal * 0.9; // 10% off
-            couponApplied = true;
-            
+
             System.out.println("\nCoupon Applied Successfully!");
             System.out.println("Original Cart Total: $" + String.format("%.2f", cartTotal));
             System.out.println("Discount (10%): -$" + String.format("%.2f", (cartTotal - discountedTotal)));
@@ -77,9 +74,9 @@ public class Main {
             System.out.println("\nCoupon Cannot Be Applied!");
             System.out.println("Cart Total: $" + String.format("%.2f", cartTotal));
             System.out.println("Minimum Required: $" + String.format("%.2f", discountCoupon.getMinimumCartValue()));
-            System.out.println("Shortfall: $" + String.format("%.2f", (discountCoupon.getMinimumCartValue() - cartTotal)));
+            System.out.println(
+                    "Shortfall: $" + String.format("%.2f", (discountCoupon.getMinimumCartValue() - cartTotal)));
         }
 
     }
 }
-
