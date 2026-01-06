@@ -20,7 +20,7 @@ public class Main {
 
         // Call methods
         if (user.isAdult()) {
-            System.out.println(user.getName() + " is an adult\n");
+            System.out.println(user.getName() + " qualifies for the purchase.\n");
         }
 
         // Static method - called on class, not instance
@@ -37,7 +37,8 @@ public class Main {
                 2 // quantity
         );
 
-        System.out.println(user.getName() + " (" + user.getId() + ")" + ", your Cart details here.");
+        System.out
+                .println("Customer Name: " + user.getName() + " (" + user.getId() + ")" + ", your Cart details here.");
         System.out.println("Product Name: " + product.getProductName() + " (" + product.getId() + ")");
         System.out.println("Product Price: $" + String.format("%.2f", product.getPrice()) + " per unit");
         System.out.println("Product Quantity: " + cart.getQuantity());
@@ -46,7 +47,7 @@ public class Main {
         // Create Coupon with 10% discount
         Coupon discountCoupon = new Coupon(
                 "SAVE10",
-                "Large Purchase Discount Coupon",
+                "Large purchase discount coupon.",
                 "Get 10% off on your total purchase.",
                 1000.0);
 
