@@ -3,11 +3,12 @@ package com.expresscom.Coupons;
 import java.util.UUID;
 
 /**
- * Coupon class representing a discount coupon with identifier, name, description, and condition.
+ * Coupon class representing a discount coupon with identifier, name, description, condition, and minimum cart value.
  * 
  * This class contains: Coupon ID (the unique identifier of the coupon),
  * Name (the display name of the coupon), Description (detailed description of the coupon),
- * and Condition (the conditions that must be met to use the coupon).
+ * Condition (the conditions that must be met to use the coupon), and
+ * Minimum Cart Value (the minimum cart total required to use the coupon).
  * 
  * The class provides methods to manage coupon information and validate coupon conditions.
  * 
@@ -29,6 +30,9 @@ public class Coupon {
     /** Conditions that must be met to use the coupon */
     private String condition;
     
+    /** Minimum cart value required to use the coupon (must be non-negative) */
+    private double minimumCartValue;
+    
     /**
      * Default constructor that initializes all fields with default values.
      */
@@ -37,6 +41,7 @@ public class Coupon {
         this.name = "";
         this.description = "";
         this.condition = "";
+        this.minimumCartValue = 0.0;
     }
     
     /**
@@ -46,14 +51,16 @@ public class Coupon {
      * @param name The display name of the coupon
      * @param description The detailed description of the coupon
      * @param condition The conditions that must be met to use the coupon
-     * @throws IllegalArgumentException if any parameter is null
+     * @param minimumCartValue The minimum cart value required to use the coupon (must be non-negative)
+     * @throws IllegalArgumentException if any parameter is null or minimumCartValue is negative
      */
-    public Coupon(String name, String description, String condition) {
+    public Coupon(String name, String description, String condition, double minimumCartValue) {
         this.couponId = UUID.randomUUID();
-        validateCouponParameters(name, description, condition);
+        validateCouponParameters(name, description, condition, minimumCartValue);
         this.name = name;
         this.description = description;
         this.condition = condition;
+        this.minimumCartValue = minimumCartValue;
     }
     
     /**
@@ -65,28 +72,31 @@ public class Coupon {
      * @param name The display name of the coupon
      * @param description The detailed description of the coupon
      * @param condition The conditions that must be met to use the coupon
-     * @throws IllegalArgumentException if couponId or any parameter is null
+     * @param minimumCartValue The minimum cart value required to use the coupon (must be non-negative)
+     * @throws IllegalArgumentException if couponId or any parameter is null, or minimumCartValue is negative
      */
-    public Coupon(UUID couponId, String name, String description, String condition) {
+    public Coupon(UUID couponId, String name, String description, String condition, double minimumCartValue) {
         if (couponId == null) {
             throw new IllegalArgumentException("Coupon ID cannot be null");
         }
         this.couponId = couponId;
-        validateCouponParameters(name, description, condition);
+        validateCouponParameters(name, description, condition, minimumCartValue);
         this.name = name;
         this.description = description;
         this.condition = condition;
+        this.minimumCartValue = minimumCartValue;
     }
     
     /**
-     * Validates that coupon parameters are not null.
+     * Validates that coupon parameters are not null and minimumCartValue is non-negative.
      * 
      * @param name The name to validate
      * @param description The description to validate
      * @param condition The condition to validate
-     * @throws IllegalArgumentException if any parameter is null
+     * @param minimumCartValue The minimum cart value to validate
+     * @throws IllegalArgumentException if any parameter is null or minimumCartValue is negative
      */
-    private void validateCouponParameters(String name, String description, String condition) {
+    private void validateCouponParameters(String name, String description, String condition, double minimumCartValue) {
         if (name == null) {
             throw new IllegalArgumentException("Coupon name cannot be null");
         }
@@ -95,6 +105,9 @@ public class Coupon {
         }
         if (condition == null) {
             throw new IllegalArgumentException("Coupon condition cannot be null");
+        }
+        if (minimumCartValue < 0) {
+            throw new IllegalArgumentException("Minimum cart value cannot be negative: " + minimumCartValue);
         }
     }
     
@@ -174,15 +187,38 @@ public class Coupon {
     }
     
     /**
+     * Gets the minimum cart value required to use the coupon.
+     * 
+     * @return The minimum cart value (always non-negative)
+     */
+    public double getMinimumCartValue() {
+        return minimumCartValue;
+    }
+    
+    /**
+     * Sets the minimum cart value required to use the coupon.
+     * This method validates that the minimum cart value is non-negative.
+     * 
+     * @param minimumCartValue The minimum cart value to set (must be non-negative)
+     * @throws IllegalArgumentException if minimumCartValue is negative
+     */
+    public void setMinimumCartValue(double minimumCartValue) {
+        if (minimumCartValue < 0) {
+            throw new IllegalArgumentException("Minimum cart value cannot be negative: " + minimumCartValue);
+        }
+        this.minimumCartValue = minimumCartValue;
+    }
+    
+    /**
      * Returns a string representation of the Coupon object.
-     * <p>The format includes all fields: couponId, name, description, and condition.
+     * <p>The format includes all fields: couponId, name, description, condition, and minimumCartValue.
      * 
      * @return A string representation of this Coupon in the format:
-     *         "Coupon{couponId=<uuid>, name='...', description='...', condition='...'}"
+     *         "Coupon{couponId=<uuid>, name='...', description='...', condition='...', minimumCartValue=...}"
      */
     @Override
     public String toString() {
         return "Coupon{couponId=" + couponId + ", name='" + name + "', description='" + description + 
-               "', condition='" + condition + "'}";
+               "', condition='" + condition + "', minimumCartValue=" + minimumCartValue + "}";
     }
 }

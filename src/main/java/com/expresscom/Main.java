@@ -3,6 +3,7 @@ package com.expresscom;
 import com.expresscom.Users.User;
 import com.expresscom.Products.Product;
 import com.expresscom.Cart.Cart;
+import com.expresscom.Coupons.Coupon;
 import java.util.UUID;
 
 // Using the class
@@ -41,6 +42,21 @@ public class Main {
         System.out.println("Product Price: " + product.getPrice() + " per unit");
         System.out.println("Product Quantity: " + cart.getQuantity());
         System.out.println("Cart total value: " + cart.calculateCartTotalValue());
+
+        // Create Coupon with 10% discount
+        Coupon discountCoupon = new Coupon(
+            "SAVE10", 
+            "Large Purchase Discount Coupon", 
+            "Get 10% off on your total purchase.",
+            1000.0
+        );
+
+        System.out.println("\nCoupon Details:");
+        System.out.println("Coupon ID: " + discountCoupon.getCouponId());
+        System.out.println("Coupon Name: " + discountCoupon.getName());
+        System.out.println("Coupon Description: " + discountCoupon.getDescription());
+        System.out.println("Coupon Condition: " + discountCoupon.getCondition());
+        System.out.println("Minimum Cart Value: $" + discountCoupon.getMinimumCartValue());
 
     }
 }
