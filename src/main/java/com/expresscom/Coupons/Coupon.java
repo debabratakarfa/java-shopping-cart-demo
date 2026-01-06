@@ -1,0 +1,188 @@
+package com.expresscom.Coupons;
+
+import java.util.UUID;
+
+/**
+ * Coupon class representing a discount coupon with identifier, name, description, and condition.
+ * 
+ * This class contains: Coupon ID (the unique identifier of the coupon),
+ * Name (the display name of the coupon), Description (detailed description of the coupon),
+ * and Condition (the conditions that must be met to use the coupon).
+ * 
+ * The class provides methods to manage coupon information and validate coupon conditions.
+ * 
+ * @author debabrata
+ * @version 1.0
+ * @since 1.0
+ */
+public class Coupon {
+    
+    /** Unique identifier for the coupon (immutable once set) */
+    private UUID couponId;
+    
+    /** Display name of the coupon */
+    private String name;
+    
+    /** Detailed description of the coupon */
+    private String description;
+    
+    /** Conditions that must be met to use the coupon */
+    private String condition;
+    
+    /**
+     * Default constructor that initializes all fields with default values.
+     */
+    public Coupon() {
+        this.couponId = UUID.randomUUID();
+        this.name = "";
+        this.description = "";
+        this.condition = "";
+    }
+    
+    /**
+     * Constructor that initializes all fields with provided values.
+     * A unique coupon ID is automatically generated.
+     * 
+     * @param name The display name of the coupon
+     * @param description The detailed description of the coupon
+     * @param condition The conditions that must be met to use the coupon
+     * @throws IllegalArgumentException if any parameter is null
+     */
+    public Coupon(String name, String description, String condition) {
+        this.couponId = UUID.randomUUID();
+        validateCouponParameters(name, description, condition);
+        this.name = name;
+        this.description = description;
+        this.condition = condition;
+    }
+    
+    /**
+     * Constructor that initializes all fields including a specific coupon ID.
+     * This constructor is useful when you need to set a specific coupon ID (e.g., when
+     * deserializing from a database or external source).
+     * 
+     * @param couponId The unique identifier for the coupon (must not be null)
+     * @param name The display name of the coupon
+     * @param description The detailed description of the coupon
+     * @param condition The conditions that must be met to use the coupon
+     * @throws IllegalArgumentException if couponId or any parameter is null
+     */
+    public Coupon(UUID couponId, String name, String description, String condition) {
+        if (couponId == null) {
+            throw new IllegalArgumentException("Coupon ID cannot be null");
+        }
+        this.couponId = couponId;
+        validateCouponParameters(name, description, condition);
+        this.name = name;
+        this.description = description;
+        this.condition = condition;
+    }
+    
+    /**
+     * Validates that coupon parameters are not null.
+     * 
+     * @param name The name to validate
+     * @param description The description to validate
+     * @param condition The condition to validate
+     * @throws IllegalArgumentException if any parameter is null
+     */
+    private void validateCouponParameters(String name, String description, String condition) {
+        if (name == null) {
+            throw new IllegalArgumentException("Coupon name cannot be null");
+        }
+        if (description == null) {
+            throw new IllegalArgumentException("Coupon description cannot be null");
+        }
+        if (condition == null) {
+            throw new IllegalArgumentException("Coupon condition cannot be null");
+        }
+    }
+    
+    /**
+     * Gets the unique identifier (UUID) of the coupon.
+     * 
+     * @return The UUID of the coupon (never null)
+     */
+    public UUID getCouponId() {
+        return couponId;
+    }
+    
+    /**
+     * Gets the name of the coupon.
+     * 
+     * @return The name of the coupon
+     */
+    public String getName() {
+        return name;
+    }
+    
+    /**
+     * Sets the name of the coupon.
+     * 
+     * @param name The name to set (must not be null)
+     * @throws IllegalArgumentException if name is null
+     */
+    public void setName(String name) {
+        if (name == null) {
+            throw new IllegalArgumentException("Coupon name cannot be null");
+        }
+        this.name = name;
+    }
+    
+    /**
+     * Gets the description of the coupon.
+     * 
+     * @return The description of the coupon
+     */
+    public String getDescription() {
+        return description;
+    }
+    
+    /**
+     * Sets the description of the coupon.
+     * 
+     * @param description The description to set (must not be null)
+     * @throws IllegalArgumentException if description is null
+     */
+    public void setDescription(String description) {
+        if (description == null) {
+            throw new IllegalArgumentException("Coupon description cannot be null");
+        }
+        this.description = description;
+    }
+    
+    /**
+     * Gets the condition of the coupon.
+     * 
+     * @return The condition that must be met to use the coupon
+     */
+    public String getCondition() {
+        return condition;
+    }
+    
+    /**
+     * Sets the condition of the coupon.
+     * 
+     * @param condition The condition to set (must not be null)
+     * @throws IllegalArgumentException if condition is null
+     */
+    public void setCondition(String condition) {
+        if (condition == null) {
+            throw new IllegalArgumentException("Coupon condition cannot be null");
+        }
+        this.condition = condition;
+    }
+    
+    /**
+     * Returns a string representation of the Coupon object.
+     * <p>The format includes all fields: couponId, name, description, and condition.
+     * 
+     * @return A string representation of this Coupon in the format:
+     *         "Coupon{couponId=<uuid>, name='...', description='...', condition='...'}"
+     */
+    @Override
+    public String toString() {
+        return "Coupon{couponId=" + couponId + ", name='" + name + "', description='" + description + 
+               "', condition='" + condition + "'}";
+    }
+}
