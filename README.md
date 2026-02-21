@@ -1,6 +1,6 @@
 # Java Learning Project
 
-A Java learning project demonstrating fundamental Java concepts including classes, objects, methods, and unit testing.
+A Java learning project demonstrating object-oriented programming, enterprise architecture patterns, service-layer design, centralized configuration, structured logging, and comprehensive unit testing.
 
 ## 📋 Table of Contents
 
@@ -15,42 +15,65 @@ A Java learning project demonstrating fundamental Java concepts including classe
 - [Classes](#classes)
 - [Usage Examples](#usage-examples)
 - [Technologies Used](#technologies-used)
+- [Notes](#notes)
+- [Contributing](#contributing)
+- [License](#license)
 
 ## 🎯 Overview
 
-This project serves as a learning resource for Java programming fundamentals. It includes:
+This project serves as a learning resource for Java programming, covering both fundamentals and enterprise-grade design patterns. It simulates a basic e-commerce workflow — creating users, products, carts, and applying discount coupons — while demonstrating:
 
-- Basic Java class structure and object-oriented programming concepts
-- Simple applications demonstrating Java syntax
-- User management class with getters, setters, and utility methods
+- Object-oriented programming with encapsulation and validation
+- **Service-layer architecture** separating business logic from domain models
+- **Centralized constants management** via `ApplicationConstants`
+- **Presentation layer separation** via `OutputFormatter`
+- **Structured logging** using SLF4J with Logback
+- **Dependency injection** principles (services injected rather than hardcoded)
+- **Single Responsibility Principle** applied throughout
 - Comprehensive unit tests using JUnit 5
 
 ## ✨ Features
 
 - **HelloWorld Application**: Simple "Hello World" program demonstrating basic Java syntax
 - **User Class**: A complete User model class with:
-  - Constructor with initialization
-  - Getter and setter methods
-  - Instance methods (e.g., `isAdult()`)
-  - Static factory method (`createGuest()`)
-  - String representation (`toString()`)
-- **Product Class**: A Product model class representing products with:
+  - Constructor requiring a UUID
+  - Getter and setter methods with age validation (1–99)
+  - `isAdult()` instance method (handles nullable age safely)
+  - `createGuest()` static factory method
+  - `toString()` string representation
+- **Product Class**: A Product model class with:
   - Unique UUID identifier (must be provided)
-  - Product name
-  - Price (must be non-negative)
-  - Validation for price values
-- **Cart Class**: A Cart model class representing shopping cart items with:
-  - Unique cart ID (UUID, automatically generated)
-  - User ID and Product ID references (as String)
-  - Price per unit (must be non-negative)
-  - Quantity (must be non-negative)
-  - Methods to calculate total cart value (price * quantity)
-- **Coupon Class**: A Coupon model class representing discount coupons with:
-  - Unique coupon ID (UUID, automatically generated)
-  - Coupon name, description, and condition
-  - Minimum cart value required to use the coupon (must be non-negative)
-  - Validation for all parameters
-- **Comprehensive Test Suite**: Unit tests covering User, Product, Cart, and Coupon classes with extensive test coverage
+  - Product name and price (must be non-negative)
+  - Price validation on construction and via setter
+- **Cart Class**: A shopping cart item model class with:
+  - Auto-generated unique UUID cart ID
+  - User ID and Product ID references (as `String`)
+  - Price per unit and quantity (both must be non-negative)
+  - `calculateCartTotalValue()` method (price × quantity)
+  - Multiple constructors including one accepting a specific UUID
+- **Coupon Class**: A discount coupon model class with:
+  - Auto-generated unique UUID coupon ID
+  - Name, description, and condition fields
+  - Minimum cart value requirement (must be non-negative)
+  - Discount percentage (0–100, validated)
+  - Full validation on all constructors and setters
+- **ApplicationConstants** (`Config` package): Centralized repository for all magic numbers, strings, and configuration values organized into nested static classes (`Defaults`, `SampleData`, `Display`, `BusinessRules`)
+- **CouponService** (`Services` package): Business-logic service for coupon operations:
+  - `canApplyCoupon()` — validates whether a coupon meets cart conditions
+  - `applyCoupon()` — returns a `CouponApplicationResult` with full breakdown
+  - `calculateDiscount()` — returns the raw discount amount
+- **OrderService** (`Services` package): Business-logic service for order and entity creation:
+  - `createCart()` — creates a validated `Cart`
+  - `createUser()` — creates a validated `User`
+  - `createProduct()` — creates a validated `Product`
+  - `calculateCartTotal()` — delegates total calculation to the `Cart`
+- **OutputFormatter** (`UI` package): Utility class centralizing all console output:
+  - `displayWelcomeMessage()`, `displayUserQualification()`
+  - `displayCartInformation()`, `displayCouponDetails()`
+  - `displayCouponApplicationResult()`, `displaySectionHeader()`
+  - `displayError()`, `displayInfo()`, `formatCurrency()`
+- **Main Application**: Orchestrates the full e-commerce demo workflow using injected services and the output formatter, following enterprise architecture patterns
+- **Comprehensive Test Suite**: Unit tests for `User`, `Product`, `Cart`, and `Coupon` with extensive coverage of constructors, getters, setters, edge cases, and validation
 - **Maven Build System**: Standard Maven project structure for easy build and dependency management
 
 ## 📦 Prerequisites
@@ -63,135 +86,130 @@ This project serves as a learning resource for Java programming fundamentals. It
 
 ```
 com.expresscom/
-├── pom.xml                          # Maven configuration file
-├── README.md                        # Project documentation
-├── .gitignore                       # Git ignore rules
+├── pom.xml                                   # Maven configuration file
+├── README.md                                 # Project documentation
+├── .gitignore                                # Git ignore rules
 └── src/
     ├── main/
     │   └── java/
     │       └── com/
     │           └── expresscom/
-    │               ├── HelloWorld.java    # Simple Hello World example
-    │               ├── Main.java          # Main application demonstrating classes
+    │               ├── HelloWorld.java            # Simple Hello World example
+    │               ├── Main.java                  # Main application entry point
+    │               ├── Config/
+    │               │   └── ApplicationConstants.java  # Centralized constants
     │               ├── Users/
-    │               │   └── User.java      # User model class
+    │               │   └── User.java              # User model class
     │               ├── Products/
-    │               │   └── Product.java    # Product model class
+    │               │   └── Product.java           # Product model class
     │               ├── Cart/
-    │               │   └── Cart.java      # Cart model class
-    │               └── Coupons/
-    │                   └── Coupon.java    # Coupon model class
+    │               │   └── Cart.java              # Cart model class
+    │               ├── Coupons/
+    │               │   └── Coupon.java            # Coupon model class
+    │               ├── Services/
+    │               │   ├── CouponService.java     # Coupon business logic service
+    │               │   └── OrderService.java      # Order/entity creation service
+    │               └── UI/
+    │                   └── OutputFormatter.java   # Console output formatting utility
     └── test/
         └── java/
             └── com/
                 └── expresscom/
                     ├── Users/
-                    │   └── UserTest.java  # Unit tests for User class
+                    │   └── UserTest.java          # Unit tests for User
                     ├── Products/
-                    │   └── ProductTest.java  # Unit tests for Product class
+                    │   └── ProductTest.java       # Unit tests for Product
                     ├── Cart/
-                    │   └── CartTest.java  # Unit tests for Cart class
+                    │   └── CartTest.java          # Unit tests for Cart
                     └── Coupons/
-                        └── CouponTest.java  # Unit tests for Coupon class
+                        └── CouponTest.java        # Unit tests for Coupon
 ```
 
 ## 🚀 Setup
 
 1. **Clone or download the project**:
-   ```bash
+   ```
    git clone <repository-url>
-   cd com.expresscom
+   cd com.debabrata
    ```
 
 2. **Verify Java installation**:
-   ```bash
+   ```
    java -version
-   javac -version
    ```
 
 3. **Verify Maven installation**:
-   ```bash
+   ```
    mvn -version
    ```
 
 ## 🔨 Building the Project
 
-To compile the project and run all tests:
-
-```bash
-mvn clean compile
+**Compile the project:**
+```
+mvn compile
 ```
 
-To build the project (compile and package):
-
-```bash
-mvn clean package
+**Package the project (creates a JAR file):**
+```
+mvn package
 ```
 
-This will:
-- Compile the source code
-- Compile and run all tests
-- Package the project into a JAR file in the `target/` directory
+**Clean and rebuild:**
+```
+mvn clean install
+```
 
 ## ▶️ Running the Application
 
 ### Run HelloWorld
 
-```bash
-mvn exec:java -Dexec.mainClass="com.expresscom.HelloWorld"
 ```
-
-Or using Java directly after compilation:
-
-```bash
-java -cp target/classes com.expresscom.HelloWorld
+mvn exec:java -Dexec.mainClass="com.expresscom.HelloWorld"
 ```
 
 ### Run Main Application
 
-```bash
+```
 mvn exec:java -Dexec.mainClass="com.expresscom.Main"
 ```
 
-Or using Java directly:
-
-```bash
-java -cp target/classes com.expresscom.Main
-```
+The Main application will:
+1. Create a user via `OrderService` and display a welcome message
+2. Create a product via `OrderService`
+3. Create a shopping cart via `OrderService`
+4. Display full cart information via `OutputFormatter`
+5. Create a discount coupon and display its details
+6. Apply the coupon via `CouponService` and display the result
 
 ## 🧪 Running Tests
 
-To run all tests:
-
-```bash
+**Run all tests:**
+```
 mvn test
 ```
 
-To run tests with verbose output:
-
-```bash
-mvn test -X
+**Run tests for a specific class:**
 ```
-
-To run a specific test class:
-
-```bash
 mvn test -Dtest=UserTest
 mvn test -Dtest=ProductTest
 mvn test -Dtest=CartTest
 mvn test -Dtest=CouponTest
 ```
 
-Test reports will be generated in `target/surefire-reports/`
+**Run tests with verbose output:**
+```
+mvn test -Dsurefire.useFile=false
+```
 
 ### Test Coverage
 
-The project includes comprehensive unit tests:
-
-- **UserTest**: Tests for User class including constructors, getters, setters, validation, and utility methods
-- **ProductTest**: Tests for Product class including constructors, getters, setters, price validation, and string representation
-- **CartTest**: Tests for Cart class including all constructors, getters, setters, validation, total calculation, and string representation
-- **CouponTest**: Tests for Coupon class including constructors, getters, setters, validation for all parameters, and string representation
+| Test Class    | Class Under Test | Key Scenarios Covered |
+|---------------|------------------|-----------------------|
+| `UserTest`    | `User`           | Constructors, getters, setters, age validation, `isAdult()`, `createGuest()`, `toString()`, null age |
+| `ProductTest` | `Product`        | Constructor, price validation, getters, setters, `toString()` |
+| `CartTest`    | `Cart`           | All 3 constructors, price/quantity validation, `calculateCartTotalValue()`, setters, `toString()` |
+| `CouponTest`  | `Coupon`         | All 3 constructors, null/negative validation, discount percentage, setters, `toString()`, special/long strings |
 
 ## 📚 Classes
 
@@ -205,140 +223,192 @@ A simple class demonstrating basic Java syntax and the entry point of a Java app
 - String concatenation
 - Console output using `System.out.println`
 
-### User (com.expresscom.Users.User)
+---
 
-A model class representing a user with unique identifier, name, email, and age properties.
+### User (`com.expresscom.Users.User`)
 
-**Properties:**
-- `id` (UUID): Unique identifier for the user (must be provided)
-- `name` (String): User's name
-- `email` (String): User's email address
-- `age` (Integer): User's age (nullable)
-
-**Methods:**
-- `User(UUID id, String name, String email, Integer age)`: Constructor that requires UUID
-- `getId()`, `getName()`, `getEmail()`, `getAge()`: Getter methods
-- `setName(String)`, `setEmail(String)`, `setAge(int)`: Setter methods
-  - `setAge()` validates age (must be between 1 and 99)
-- `isAdult()`: Returns `true` if age is not null and >= 18, `false` otherwise
-- `createGuest()`: Static factory method that returns a guest user with auto-generated UUID
-- `toString()`: Returns string representation of the user
-
-**Example:**
-```java
-import java.util.UUID;
-import com.expresscom.Users.User;
-
-User user = new User(UUID.randomUUID(), "John Doe", "john@example.com", 30);
-System.out.println(user.getName());  // Output: John Doe
-System.out.println(user.isAdult());  // Output: true
-
-User guest = User.createGuest();     // Creates guest user with auto-generated UUID
-```
-
-### Product (com.expresscom.Products.Product)
-
-A model class representing a product with unique identifier, name, and price.
+A model class representing a user with a unique identifier, name, email, and age.
 
 **Properties:**
-- `id` (UUID): Unique identifier for the product (must be provided)
-- `productName` (String): Name of the product
-- `price` (double): Price of the product (must be non-negative)
+
+| Field   | Type      | Description                          |
+|---------|-----------|--------------------------------------|
+| `id`    | `UUID`    | Unique identifier (must be provided) |
+| `name`  | `String`  | User's name                          |
+| `email` | `String`  | User's email address                 |
+| `age`   | `Integer` | User's age (nullable)                |
 
 **Methods:**
-- `Product(UUID id, String productName, double price)`: Constructor that requires UUID
-  - Throws `IllegalArgumentException` if price is negative
-- `getId()`, `getProductName()`, `getPrice()`: Getter methods
-- `setProductName(String)`, `setPrice(double)`: Setter methods
-  - `setPrice()` validates that price is non-negative
-- `toString()`: Returns string representation of the product
+- `User(UUID id, String name, String email, Integer age)` — Constructor
+- `getId()`, `getName()`, `getEmail()`, `getAge()` — Getters
+- `setName(String)`, `setEmail(String)` — Setters
+- `setAge(int)` — Setter; only accepts values between 1 and 99 (inclusive); throws `IllegalArgumentException` for negative values
+- `isAdult()` — Returns `true` if age is not null and >= 18
+- `createGuest()` — Static factory method returning a guest user with an auto-generated UUID
+- `toString()` — Returns `"User{id=..., name='...', email='...', age=...}"`
 
-**Example:**
-```java
-import java.util.UUID;
-import com.expresscom.Products.Product;
+---
 
-Product product = new Product(UUID.randomUUID(), "Laptop", 999.99);
-System.out.println(product.getId());        // Output: <UUID>
-System.out.println(product.getProductName()); // Output: Laptop
-System.out.println(product.getPrice());     // Output: 999.99
-```
+### Product (`com.expresscom.Products.Product`)
 
-### Cart (com.expresscom.Cart.Cart)
-
-A model class representing a shopping cart item with user and product information, including pricing and quantity.
+A model class representing a product with a unique identifier, name, and price.
 
 **Properties:**
-- `cartId` (UUID): Unique identifier for the cart item (automatically generated)
-- `userId` (String): Unique identifier of the user who owns the cart item
-- `productId` (String): Unique identifier of the product in the cart
-- `price` (double): Price per unit of the product (must be non-negative)
-- `quantity` (int): Quantity of the product in the cart (must be non-negative)
+
+| Field         | Type     | Description                          |
+|---------------|----------|--------------------------------------|
+| `id`          | `UUID`   | Unique identifier (must be provided) |
+| `productName` | `String` | Name of the product                  |
+| `price`       | `double` | Price per unit (must be non-negative)|
 
 **Methods:**
-- `Cart()`: Default constructor that initializes all fields to default values and auto-generates cartId
-- `Cart(String userId, String productId, double price, int quantity)`: Constructor with user/product IDs, price, and quantity (auto-generates cartId)
-- `Cart(UUID cartId, String userId, String productId, double price, int quantity)`: Constructor with all fields including specific cartId
-  - Both constructors throw `IllegalArgumentException` if price or quantity is negative
-- `getCartId()`, `getUserId()`, `getProductId()`, `getPrice()`, `getQuantity()`: Getter methods
-- `setUserId(String)`, `setProductId(String)`, `setPrice(double)`, `setQuantity(int)`: Setter methods
-  - `setPrice()` and `setQuantity()` validate non-negative values
-- `calculateCartTotalValue()`: Calculates and returns total value (price * quantity)
-- `toString()`: Returns string representation of the cart including calculated total
+- `Product(UUID id, String productName, double price)` — Constructor; throws `IllegalArgumentException` if price is negative
+- `getId()`, `getProductName()`, `getPrice()` — Getters
+- `setProductName(String)`, `setPrice(double)` — Setters; `setPrice()` validates non-negative value
+- `toString()` — Returns `"Product{id=..., productName='...', price=...}"`
 
-**Example:**
-```java
-import java.util.UUID;
-import com.expresscom.Cart.Cart;
+---
 
-String userId = UUID.randomUUID().toString();
-String productId = UUID.randomUUID().toString();
-Cart cart = new Cart(userId, productId, 10.50, 3);
-System.out.println(cart.getQuantity());           // Output: 3
-System.out.println(cart.calculateCartTotalValue()); // Output: 31.50
-```
+### Cart (`com.expresscom.Cart.Cart`)
 
-### Coupon (com.expresscom.Coupons.Coupon)
-
-A model class representing a discount coupon with identifier, name, description, condition, and minimum cart value requirements.
+A model class representing a shopping cart item with user/product references, price, and quantity.
 
 **Properties:**
-- `couponId` (UUID): Unique identifier for coupon (automatically generated)
-- `name` (String): Display name of the coupon
-- `description` (String): Detailed description of the coupon
-- `condition` (String): Conditions that must be met to use the coupon
-- `minimumCartValue` (double): Minimum cart value required to use the coupon (must be non-negative)
+
+| Field       | Type     | Description                                  |
+|-------------|----------|----------------------------------------------|
+| `cartId`    | `UUID`   | Unique identifier (auto-generated)           |
+| `userId`    | `String` | ID of the user who owns the cart             |
+| `productId` | `String` | ID of the product in the cart                |
+| `price`     | `double` | Price per unit (must be non-negative)        |
+| `quantity`  | `int`    | Quantity of the product (must be non-negative)|
+
+**Constructors:**
+- `Cart()` — Default; initializes with empty strings and zero values; auto-generates `cartId`
+- `Cart(String userId, String productId, double price, int quantity)` — Auto-generates `cartId`
+- `Cart(UUID cartId, String userId, String productId, double price, int quantity)` — Uses provided `cartId`
+- All constructors throw `IllegalArgumentException` if price or quantity is negative
 
 **Methods:**
-- `Coupon()`: Default constructor that initializes all fields to default values and auto-generates couponId
-- `Coupon(String name, String description, String condition, double minimumCartValue)`: Constructor with coupon details (auto-generates couponId)
-- `Coupon(UUID couponId, String name, String description, String condition, double minimumCartValue)`: Constructor with all fields including specific couponId
-  - All constructors throw `IllegalArgumentException` if minimumCartValue is negative or any string parameter is null
-- `getCouponId()`, `getName()`, `getDescription()`, `getCondition()`, `getMinimumCartValue()`: Getter methods
-- `setName(String)`, `setDescription(String)`, `setCondition(String)`, `setMinimumCartValue(double)`: Setter methods
-  - String setters validate non-null values
-  - `setMinimumCartValue()` validates non-negative values
-- `toString()`: Returns string representation of coupon including all fields
+- `getCartId()`, `getUserId()`, `getProductId()`, `getPrice()`, `getQuantity()` — Getters
+- `setUserId(String)`, `setProductId(String)`, `setPrice(double)`, `setQuantity(int)` — Setters; `setPrice()` and `setQuantity()` validate non-negative values
+- `calculateCartTotalValue()` — Returns `price * quantity`
+- `toString()` — Returns full representation including calculated total
 
-**Example:**
-```java
-import com.expresscom.Coupons.Coupon;
+---
 
-// Create a coupon (couponId is auto-generated)
-Coupon coupon = new Coupon(
-    "SAVE10", 
-    "10% Discount Coupon", 
-    "Get 10% off on your total purchase.", 
-    50.0
-);
+### Coupon (`com.expresscom.Coupons.Coupon`)
 
-System.out.println(coupon.getName());              // Output: SAVE10
-System.out.println(coupon.getMinimumCartValue()); // Output: 50.0
-```
+A model class representing a discount coupon with validation on all fields.
 
-### Main
+**Properties:**
 
-Demonstrates usage of User, Product, Cart, and Coupon classes with various operations including coupon application and cart total calculation with discounts.
+| Field              | Type     | Description                                       |
+|--------------------|----------|---------------------------------------------------|
+| `couponId`         | `UUID`   | Unique identifier (auto-generated)                |
+| `name`             | `String` | Display name of the coupon (must not be null)     |
+| `description`      | `String` | Detailed description (must not be null)           |
+| `condition`        | `String` | Conditions for use (must not be null)             |
+| `minimumCartValue` | `double` | Minimum cart total required (must be non-negative)|
+| `discountPercentage`| `double`| Discount to apply in % (must be between 0–100)   |
+
+**Constructors:**
+- `Coupon()` — Default; initializes all fields to defaults; auto-generates `couponId`
+- `Coupon(String name, String description, String condition, double minimumCartValue, double discountPercentage)` — Auto-generates `couponId`
+- `Coupon(UUID couponId, String name, String description, String condition, double minimumCartValue, double discountPercentage)` — Uses provided `couponId`
+- All constructors throw `IllegalArgumentException` if any string parameter is null, `minimumCartValue` is negative, or `discountPercentage` is outside 0–100
+
+**Methods:**
+- `getCouponId()`, `getName()`, `getDescription()`, `getCondition()`, `getMinimumCartValue()`, `getDiscountPercentage()` — Getters
+- `setName(String)`, `setDescription(String)`, `setCondition(String)` — Setters; all validate non-null
+- `setMinimumCartValue(double)` — Validates non-negative
+- `setDiscountPercentage(double)` — Validates 0–100 range
+- `toString()` — Returns full representation of all fields
+
+---
+
+### ApplicationConstants (`com.expresscom.Config.ApplicationConstants`)
+
+A non-instantiable utility class acting as a central repository for all application-wide constants, organized into nested static classes.
+
+**Nested Classes:**
+
+| Nested Class    | Constants                                                          |
+|-----------------|--------------------------------------------------------------------|
+| `Defaults`      | `DEFAULT_CART_QUANTITY`, `ADULT_AGE_THRESHOLD`                     |
+| `SampleData`    | `SAMPLE_USER_NAME/EMAIL/AGE`, `SAMPLE_PRODUCT_NAME/PRICE`, `SAMPLE_COUPON_CODE/NAME/DESCRIPTION/MIN_CART_VALUE/DISCOUNT_PERCENTAGE` |
+| `Display`       | `CURRENCY_SYMBOL`, `CURRENCY_FORMAT`, `SECTION_SEPARATOR`, `HEADER_PREFIX` |
+| `BusinessRules` | `MIN_DISCOUNT_PERCENTAGE`, `MAX_DISCOUNT_PERCENTAGE`, `MIN_CART_VALUE` |
+
+---
+
+### CouponService (`com.expresscom.Services.CouponService`)
+
+A service class encapsulating all coupon-related business logic. Uses SLF4J for structured logging.
+
+**Inner Class — `CouponApplicationResult`:**
+
+| Field            | Type      | Description                          |
+|------------------|-----------|--------------------------------------|
+| `applied`        | `boolean` | Whether the coupon was applied       |
+| `originalTotal`  | `double`  | Cart total before discount           |
+| `discountAmount` | `double`  | Amount discounted                    |
+| `finalTotal`     | `double`  | Cart total after discount            |
+| `message`        | `String`  | Human-readable result message        |
+
+**Methods:**
+- `canApplyCoupon(Coupon coupon, double cartTotal)` — Returns `true` if `cartTotal >= coupon.getMinimumCartValue()`; throws `IllegalArgumentException` for null coupon or negative total
+- `applyCoupon(Coupon coupon, double cartTotal)` — Returns a `CouponApplicationResult` with full discount breakdown; includes shortfall message on failure
+- `calculateDiscount(Coupon coupon, double cartTotal)` — Returns the raw discount amount, or `0.0` if the coupon cannot be applied
+
+---
+
+### OrderService (`com.expresscom.Services.OrderService`)
+
+A service class encapsulating order creation and cart management operations. Uses SLF4J for structured logging.
+
+**Methods:**
+- `createCart(User user, Product product, int quantity)` — Validates inputs and returns a new `Cart`; throws `IllegalArgumentException` for null user/product or non-positive quantity
+- `createUser(String name, String email, int age)` — Validates inputs and returns a new `User` with an auto-generated UUID; throws `IllegalArgumentException` for null/empty name or email
+- `createProduct(String productName, double price)` — Validates inputs and returns a new `Product` with an auto-generated UUID; throws `IllegalArgumentException` for null/empty name or negative price
+- `calculateCartTotal(Cart cart)` — Delegates to `cart.calculateCartTotalValue()`; throws `IllegalArgumentException` for null cart
+
+---
+
+### OutputFormatter (`com.expresscom.UI.OutputFormatter`)
+
+A non-instantiable utility class centralizing all console output formatting. Keeps presentation logic completely separate from business logic. Uses constants from `ApplicationConstants` and SLF4J for logging.
+
+**Methods:**
+- `displayWelcomeMessage(User user)` — Prints a welcome message for the user
+- `displayUserQualification(User user)` — Prints whether the user qualifies for purchase (adult check)
+- `displayCartInformation(User user, Product product, Cart cart)` — Prints full cart details (user, product, price, quantity, total)
+- `displayCouponDetails(Coupon coupon)` — Prints all coupon fields
+- `displayCouponApplicationResult(CouponApplicationResult result)` — Prints success/failure breakdown with original total, discount, and final total
+- `displaySectionHeader(String title)` — Prints a formatted section header
+- `formatCurrency(double value)` — Returns a `String` formatted to 2 decimal places
+- `displayError(String message)` — Prints to `System.err` with an `ERROR:` prefix
+- `displayInfo(String message)` — Prints a plain informational message
+
+---
+
+### Main (`com.expresscom.Main`)
+
+The application entry point, demonstrating a full e-commerce workflow using an enterprise architecture approach.
+
+**Design Patterns Applied:**
+- **Separation of Concerns** — Business logic in services, presentation in `OutputFormatter`, constants in `ApplicationConstants`
+- **Single Responsibility Principle** — Each class has one clear purpose
+- **Dependency Injection** — `OrderService` and `CouponService` are injected via constructor
+- **Structured Logging** — All significant events logged via SLF4J
+
+**Workflow (`run()` method):**
+1. `createAndWelcomeUser()` — Creates a user via `OrderService`, displays welcome via `OutputFormatter`
+2. `createProduct()` — Creates a product via `OrderService`
+3. `createShoppingCart()` — Creates a cart via `OrderService`
+4. `displayCartDetails()` — Displays cart info via `OutputFormatter`
+5. `createCoupon()` — Instantiates a `Coupon`, displays details via `OutputFormatter`
+6. `applyCouponToCart()` — Applies coupon via `CouponService`, displays result via `OutputFormatter`
 
 ## 💡 Usage Examples
 
@@ -348,28 +418,32 @@ Demonstrates usage of User, Product, Cart, and Coupon classes with various opera
 import com.expresscom.Users.User;
 import java.util.UUID;
 
-// Create a user (UUID is required)
+// Create a user directly
 User user = new User(UUID.randomUUID(), "John Doe", "john@example.com", 30);
 
-// Access properties using getters
-UUID id = user.getId();
-String name = user.getName();
-String email = user.getEmail();
-Integer age = user.getAge();
+// Or use OrderService (recommended)
+OrderService orderService = new OrderService();
+User user = orderService.createUser("John Doe", "john@example.com", 30);
 
-// Modify properties using setters
+// Access properties
+UUID id = user.getId();
+String name = user.getName();       // "John Doe"
+String email = user.getEmail();     // "john@example.com"
+int age = user.getAge();            // 30
+
+// Modify properties
 user.setName("Jane Doe");
 user.setEmail("jane@example.com");
-user.setAge(25);
+user.setAge(25);                    // only accepts 1–99
 ```
 
 ### Checking if User is Adult
 
 ```java
 if (user.isAdult()) {
-    System.out.println("User is an adult");
+    System.out.println(user.getName() + " qualifies for the purchase.");
 } else {
-    System.out.println("User is a minor");
+    System.out.println(user.getName() + " is a minor.");
 }
 ```
 
@@ -377,17 +451,15 @@ if (user.isAdult()) {
 
 ```java
 User guest = User.createGuest();
-// guest.getName() returns "Guest"
-// guest.getEmail() returns "guest@example.com"
-// guest.getAge() returns 0
+// guest.getName()  → "Guest"
+// guest.getEmail() → "guest@example.com"
+// guest.getAge()   → 0
+// guest.isAdult()  → false
 ```
 
 ### String Representation
 
 ```java
-import java.util.UUID;
-import com.expresscom.Users.User;
-
 User user = new User(UUID.randomUUID(), "John", "john@example.com", 30);
 System.out.println(user);
 // Output: User{id=<uuid>, name='John', email='john@example.com', age=30}
@@ -399,17 +471,38 @@ System.out.println(user);
 import com.expresscom.Products.Product;
 import java.util.UUID;
 
-// Create a product (UUID is required)
+// Create directly
 Product product = new Product(UUID.randomUUID(), "Laptop", 999.99);
 
-// Access properties using getters
-UUID id = product.getId();
-String productName = product.getProductName();
-double price = product.getPrice();
+// Or use OrderService (recommended)
+OrderService orderService = new OrderService();
+Product product = orderService.createProduct("Laptop", 999.99);
 
-// Modify properties using setters
+// Access properties
+UUID id = product.getId();
+String name = product.getProductName();  // "Laptop"
+double price = product.getPrice();       // 999.99
+
+// Modify
 product.setProductName("Gaming Laptop");
 product.setPrice(1299.99);
+```
+
+### Creating a Cart
+
+```java
+import com.expresscom.Cart.Cart;
+
+// Create directly
+Cart cart = new Cart(user.getId().toString(), product.getId().toString(), 999.99, 2);
+
+// Or use OrderService (recommended — validates inputs)
+OrderService orderService = new OrderService();
+Cart cart = orderService.createCart(user, product, 2);
+
+// Access properties
+System.out.println(cart.getQuantity());             // 2
+System.out.println(cart.calculateCartTotalValue()); // 1999.98
 ```
 
 ### Creating a Coupon
@@ -419,72 +512,103 @@ import com.expresscom.Coupons.Coupon;
 
 // Create a coupon (couponId is auto-generated)
 Coupon coupon = new Coupon(
-    "SAVE10", 
-    "10% Discount Coupon", 
-    "Get 10% off on your total purchase.", 
-    50.0
+    "SAVE10",
+    "Large purchase discount coupon.",
+    "Get 10% off on your total purchase.",
+    1000.0,   // minimumCartValue
+    10.0      // discountPercentage
 );
 
-// Access properties using getters
+// Access properties
 UUID couponId = coupon.getCouponId();
-String name = coupon.getName();
+String name = coupon.getName();                    // "SAVE10"
 String description = coupon.getDescription();
 String condition = coupon.getCondition();
-double minimumCartValue = coupon.getMinimumCartValue();
+double minValue = coupon.getMinimumCartValue();    // 1000.0
+double discount = coupon.getDiscountPercentage();  // 10.0
 
-// Modify properties using setters
+// Modify properties
 coupon.setName("SAVE15");
-coupon.setDescription("15% Discount Coupon");
-coupon.setMinimumCartValue(75.0);
+coupon.setDiscountPercentage(15.0);
+coupon.setMinimumCartValue(750.0);
 ```
 
-### Applying Coupon to Cart
+### Applying a Coupon to a Cart via CouponService
 
 ```java
-import com.expresscom.Coupons.Coupon;
-import com.expresscom.Cart.Cart;
+import com.expresscom.Services.CouponService;
+import com.expresscom.Services.OrderService;
 
-// Create cart and coupon
-Cart cart = new Cart(userId, productId, 999.99, 2); // Total: $1999.98
-Coupon coupon = new Coupon("SAVE10", "10% Discount", "10% off", 1000.0);
+OrderService orderService = new OrderService();
+CouponService couponService = new CouponService();
 
-// Check if coupon can be applied
-double cartTotal = cart.calculateCartTotalValue();
-if (cartTotal >= coupon.getMinimumCartValue()) {
-    double discountedTotal = cartTotal * 0.9; // Apply 10% discount
-    System.out.println("Original: $" + cartTotal);
-    System.out.println("Discounted: $" + discountedTotal);
+User user = orderService.createUser("John", "john@example.com", 30);
+Product product = orderService.createProduct("Laptop", 999.99);
+Cart cart = orderService.createCart(user, product, 2); // Total: $1999.98
+
+Coupon coupon = new Coupon("SAVE10", "10% off", "Min $1000", 1000.0, 10.0);
+
+double cartTotal = orderService.calculateCartTotal(cart);
+CouponService.CouponApplicationResult result = couponService.applyCoupon(coupon, cartTotal);
+
+if (result.isApplied()) {
+    System.out.println("Original Total: $" + result.getOriginalTotal());  // $1999.98
+    System.out.println("Discount:      -$" + result.getDiscountAmount()); // -$199.998
+    System.out.println("Final Total:    $" + result.getFinalTotal());     // $1799.982
 } else {
-    System.out.println("Cart total doesn't meet minimum requirement");
+    System.out.println("Coupon not applied: " + result.getMessage());
 }
+```
+
+### Using OutputFormatter
+
+```java
+import com.expresscom.UI.OutputFormatter;
+
+OutputFormatter.displayWelcomeMessage(user);
+OutputFormatter.displayUserQualification(user);
+OutputFormatter.displayCartInformation(user, product, cart);
+OutputFormatter.displayCouponDetails(coupon);
+OutputFormatter.displayCouponApplicationResult(result);
+OutputFormatter.displaySectionHeader("Order Summary");
+OutputFormatter.displayError("Something went wrong");
+OutputFormatter.displayInfo("Processing complete.");
+
+String formatted = OutputFormatter.formatCurrency(1999.98); // "1999.98"
 ```
 
 ## 🛠️ Technologies Used
 
 - **Java**: Version 25
-- **Maven**: Build automation and dependency management
-- **JUnit 5**: Unit testing framework
-- **Maven Surefire Plugin**: Test execution
+- **Apache Maven**: Build automation and dependency management
+- **JUnit 5** (`5.10.1`): Unit testing framework
+- **SLF4J API** (`2.0.9`): Logging facade used throughout all service and UI classes
+- **Logback Classic** (`1.4.14`): SLF4J logging implementation
+- **Maven Compiler Plugin** (`3.11.0`): Java compilation
+- **Maven Surefire Plugin** (`3.2.2`): Test execution
 
 ## 📝 Notes
 
-- The project uses Java 25. If you're using a different Java version, update `<maven.compiler.source>` and `<maven.compiler.target>` properties in `pom.xml`
-- All source code follows Java naming conventions
-- All classes demonstrate encapsulation with private fields and public getter/setter methods
-- The User class requires a UUID to be provided when creating instances (no auto-generation)
-- The User class `age` field is nullable (`Integer`), and `isAdult()` safely handles null values
-- Product and Cart classes validate that price and quantity values are non-negative
-- Cart class automatically generates a unique cartId UUID unless explicitly provided
-- Coupon class automatically generates a unique couponId UUID unless explicitly provided
-- Coupon class validates that minimum cart value is non-negative and all string parameters are non-null
-- All validation methods throw `IllegalArgumentException` for invalid values
-- The Main application demonstrates a complete e-commerce workflow with coupon application logic
+- The project targets **Java 25**. To use a different version, update `<maven.compiler.source>` and `<maven.compiler.target>` in `pom.xml`
+- All source code follows standard Java naming conventions
+- All domain classes enforce **encapsulation** with private fields and public getter/setter methods
+- **`User`** requires a `UUID` on construction (no auto-generation); use `OrderService.createUser()` to get auto-generated UUID
+- **`User.age`** is typed as `Integer` (nullable); `isAdult()` safely handles `null` by returning `false`
+- **`User.setAge()`** only updates the value if it is between 1 and 99 (inclusive); values of 0 or ≥ 100 are silently ignored; negative values throw `IllegalArgumentException`
+- **`Product`** and **`Cart`** validate that price and quantity are non-negative at construction and via setters
+- **`Cart`** auto-generates a unique `cartId` unless the full 5-argument constructor is used
+- **`Coupon`** auto-generates a unique `couponId` unless the full 6-argument constructor is used
+- **`Coupon`** validates that all string fields are non-null, `minimumCartValue` is non-negative, and `discountPercentage` is between 0 and 100
+- **`CouponService`** and **`OrderService`** encapsulate all business logic and validation; prefer them over direct object construction in application code
+- **`ApplicationConstants`** is a non-instantiable utility class; use its nested static classes (`Defaults`, `SampleData`, `Display`, `BusinessRules`) to access constants
+- **`OutputFormatter`** is a non-instantiable utility class; all methods are static
+- All services use **SLF4J** for logging; log output is controlled via the Logback configuration
+- All validation methods throw `IllegalArgumentException` with descriptive messages for invalid input
 
 ## 🤝 Contributing
 
-This is a learning project. Feel free to experiment, modify, and extend the code to learn more about Java programming.
+This is a learning project. Feel free to experiment, modify, and extend the code to deepen your understanding of Java and enterprise design patterns.
 
 ## 📄 License
 
 This project is for educational purposes.
-
