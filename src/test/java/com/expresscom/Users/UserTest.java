@@ -1,9 +1,17 @@
 package com.expresscom.Users;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeEach;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.util.UUID;
-import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class UserTest {
 
@@ -23,7 +31,7 @@ public class UserTest {
         assertEquals("jane@example.com", newUser.getEmail());
         assertEquals(25, newUser.getAge());
     }
-    
+
     @Test
     void testConstructorWithUUID() {
         UUID testUUID = UUID.randomUUID();
@@ -33,13 +41,13 @@ public class UserTest {
         assertEquals("jane@example.com", newUser.getEmail());
         assertEquals(25, newUser.getAge());
     }
-    
+
     @Test
     void testGetId() {
         assertNotNull(user.getId());
         assertTrue(user.getId() instanceof UUID);
     }
-    
+
     @Test
     void testUniqueIds() {
         User user1 = new User(UUID.randomUUID(), "User1", "user1@example.com", 25);
@@ -113,7 +121,7 @@ public class UserTest {
     void testIsAdultTrue() {
         User adultUser = new User(UUID.randomUUID(), "Adult", "adult@example.com", 18);
         assertTrue(adultUser.isAdult());
-        
+
         User olderAdult = new User(UUID.randomUUID(), "Older", "older@example.com", 25);
         assertTrue(olderAdult.isAdult());
     }
@@ -122,7 +130,7 @@ public class UserTest {
     void testIsAdultFalse() {
         User minorUser = new User(UUID.randomUUID(), "Minor", "minor@example.com", 17);
         assertFalse(minorUser.isAdult());
-        
+
         User childUser = new User(UUID.randomUUID(), "Child", "child@example.com", 10);
         assertFalse(childUser.isAdult());
     }
@@ -161,4 +169,3 @@ public class UserTest {
         assertFalse(userWithNullAge.isAdult(), "User with null age should not be considered an adult");
     }
 }
-

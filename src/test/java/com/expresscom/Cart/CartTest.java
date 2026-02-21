@@ -1,9 +1,16 @@
 package com.expresscom.Cart;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeEach;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.util.UUID;
-import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class CartTest {
 
@@ -34,7 +41,7 @@ public class CartTest {
         String userId = UUID.randomUUID().toString();
         String productId = UUID.randomUUID().toString();
         Cart newCart = new Cart(userId, productId, 25.99, 2);
-        
+
         assertNotNull(newCart.getCartId());
         assertEquals(userId, newCart.getUserId());
         assertEquals(productId, newCart.getProductId());
@@ -48,7 +55,7 @@ public class CartTest {
         String userId = UUID.randomUUID().toString();
         String productId = UUID.randomUUID().toString();
         Cart newCart = new Cart(cartId, userId, productId, 15.75, 5);
-        
+
         assertEquals(cartId, newCart.getCartId());
         assertEquals(userId, newCart.getUserId());
         assertEquals(productId, newCart.getProductId());
@@ -257,7 +264,7 @@ public class CartTest {
         String productId = UUID.randomUUID().toString();
         Cart testCart = new Cart(testCartId, userId, productId, 25.50, 2);
         String toString = testCart.toString();
-        
+
         assertTrue(toString.contains("cartId="));
         assertTrue(toString.contains(testCartId.toString()));
         assertTrue(toString.contains("userId="));
@@ -274,7 +281,7 @@ public class CartTest {
     void testToStringWithZeroValues() {
         Cart testCart = new Cart(testUserId, testProductId, 0.0, 0);
         String toString = testCart.toString();
-        
+
         assertTrue(toString.contains("price=0.0"));
         assertTrue(toString.contains("quantity=0"));
         assertTrue(toString.contains("totalCartValue=0.0"));
@@ -285,7 +292,7 @@ public class CartTest {
         Cart testCart = new Cart();
         testCart.setUserId(null);
         String toString = testCart.toString();
-        
+
         assertTrue(toString.contains("userId='null'"));
     }
 
@@ -294,8 +301,7 @@ public class CartTest {
         Cart testCart = new Cart();
         testCart.setProductId(null);
         String toString = testCart.toString();
-        
+
         assertTrue(toString.contains("productId='null'"));
     }
 }
-

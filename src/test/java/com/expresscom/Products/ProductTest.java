@@ -1,9 +1,16 @@
 package com.expresscom.Products;
 
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.BeforeEach;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.util.UUID;
-import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class ProductTest {
 
@@ -116,7 +123,7 @@ public class ProductTest {
         UUID testUUID = UUID.randomUUID();
         Product testProduct = new Product(testUUID, "Test Product", 50.0);
         String toString = testProduct.toString();
-        
+
         assertTrue(toString.contains("id="));
         assertTrue(toString.contains(testUUID.toString()));
         assertTrue(toString.contains("Test Product"));
@@ -130,7 +137,7 @@ public class ProductTest {
         Product testProduct = new Product(testUUID, null, 100.0);
         testProduct.setProductName(null);
         String toString = testProduct.toString();
-        
+
         assertTrue(toString.contains("id="));
         assertTrue(toString.contains(testUUID.toString()));
         assertTrue(toString.contains("price=100.0"));
@@ -142,9 +149,8 @@ public class ProductTest {
         UUID testUUID = UUID.randomUUID();
         Product testProduct = new Product(testUUID, "Free Item", 0.0);
         String toString = testProduct.toString();
-        
+
         assertTrue(toString.contains("price=0.0"));
         assertTrue(toString.contains("Free Item"));
     }
 }
-

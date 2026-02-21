@@ -3,38 +3,38 @@ import java.util.UUID;
 
 /**
  * User class representing a user with personal information and unique identifier.
- * 
+ *
  * This class contains: Unique identifier (UUID) - must be provided when creating a user,
  * User name - the name of the user, User email - the email address of the user,
  * and User age - the age of the user (must be between 0 and 100).
- * 
+ *
  * Each user instance requires a unique UUID to be provided upon creation,
  * which serves as a unique identifier for the user throughout the application.
- * 
+ *
  * The class provides standard getter and setter methods for all properties,
  * with validation for the age field to ensure it remains within acceptable bounds.
- * 
+ *
  * @author debabrata
  * @version 1.0
  * @since 1.0
  */
 public class User {
-    
+
     /** Unique identifier for the user (immutable once set) */
     private UUID id;
-    
+
     /** Name of the user */
     private String name;
-    
+
     /** Email address of the user */
     private String email;
-    
+
     /** Age of the user (must be between 0 and 100) */
     private Integer age;
 
     /**
      * Constructor that creates a new User with a specific UUID, name, email, and age.
-     * 
+     *
      * @param id The unique identifier for the user (must not be null)
      * @param name The name of the user (can be null or empty)
      * @param email The email address of the user (can be null or empty)
@@ -49,34 +49,34 @@ public class User {
 
     /**
      * Gets the unique identifier (UUID) of the user.
-     * 
+     *
      * @return The UUID of the user (never null)
      */
     public UUID getId() {
         return id;
     }
-    
+
     /**
      * Gets the name of the user.
-     * 
+     *
      * @return The name of the user (may be null or empty if not set)
      */
     public String getName() {
         return name;
     }
-    
+
     /**
      * Gets the email address of the user.
-     * 
+     *
      * @return The email address of the user (may be null or empty if not set)
      */
     public String getEmail() {
         return email;
     }
-    
+
     /**
      * Gets the age of the user.
-     * 
+     *
      * @return The age of the user (between 0 and 100, or null if not set)
      */
     public int getAge() {
@@ -85,7 +85,7 @@ public class User {
 
     /**
      * Sets the name of the user.
-     * 
+     *
      * @param name The name to set (can be null or empty)
      */
     public void setName(String name) {
@@ -94,7 +94,7 @@ public class User {
 
     /**
      * Sets the email address of the user.
-     * 
+     *
      * @param email The email address to set (can be null or empty)
      */
     public void setEmail(String email) {
@@ -106,10 +106,10 @@ public class User {
      * The age must be: Non-negative (greater than or equal to 0),
      * Less than 100 (values 100 or greater are not set),
      * and Greater than 0 (value 0 is not set).
-     * 
+     *
      * If the age is negative, an IllegalArgumentException is thrown.
      * If the age is 0 or 100 or greater, the age is not updated and remains unchanged.
-     * 
+     *
      * @param age The age to set (must be between 1 and 99, inclusive)
      * @throws IllegalArgumentException if age is negative
      */
@@ -124,7 +124,7 @@ public class User {
 
     /**
      * Checks if the user is an adult (age 18 or older).
-     * 
+     *
      * @return true if the user's age is 18 or greater, false otherwise
      */
     public boolean isAdult() {
@@ -136,19 +136,19 @@ public class User {
      * This is a static factory method that creates a predefined guest user with:
      * Name: "Guest", Email: "guest@example.com", Age: 0,
      * and A unique UUID is automatically generated.
-     * 
+     *
      * The guest user is typically used for unauthenticated or temporary user sessions.
-     * 
+     *
      * @return A new User instance configured as a guest user (never null)
      */
     public static User createGuest() {
         return new User(UUID.randomUUID(), "Guest", "guest@example.com", 0);
     }
-    
+
     /**
      * Returns a string representation of the User object.
      * <p>The format includes all fields: id, name, email, and age.
-     * 
+     *
      * @return A string representation of this User in the format:
      *         "User{id=<uuid>, name='...', email='...', age=...}"
      */
@@ -156,5 +156,5 @@ public class User {
     public String toString() {
         return "User{id=" + id + ", name='" + name + "', email='" + email + "', age=" + age + "}";
     }
-    
+
 }
